@@ -38,10 +38,13 @@
   <div class="mock-bar">Website mockup · concept redesign · not the live site</div>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../">
-        <img src="../assets/logo.png" alt="Buenos Aires Cooling & Heating" width="220" height="67">
+      <a class="brand" href="../" aria-label="Buenos Aires Cooling & Heating">
+        <span class="brand-lockup">
+          <img class="logo-sun" src="../assets/logo-sun.png" alt="">
+          <img class="logo-word" src="../assets/logo-word.png" alt="Buenos Aires Cooling & Heating">
+        </span>
       </a>
-      <nav class="nav" aria-label="Primary"><a href="../services/">Services</a><a href="../about/">About</a><a href="../reviews/">Reviews</a><a href="../service-areas/">Service areas</a><a href="../contact/">Contact</a></nav>
+      <nav class="nav" aria-label="Primary"><a href="../services/">Services</a><a href="../service-areas/">Service areas</a><a href="../faq/">FAQ</a><a href="../contact/">Contact</a></nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language">
           <a href="../commercial-hvac/" hreflang="en" lang="en" aria-current="true">EN</a>
@@ -74,6 +77,18 @@
       </div>
     </section>
 
+    <section class="wx" aria-label="Las Vegas weather" data-lat="36.1887" data-lon="-115.2123" data-lang="en" data-unavailable="Forecast unavailable right now">
+      <div class="wx-in">
+        <div class="wx-now">
+          <span class="wx-k">Local weather</span>
+          <b class="wx-city">Las Vegas, NV</b>
+          <div class="wx-cur"><span class="wx-ico" aria-hidden="true"></span><span class="wx-temp"></span><span class="wx-desc">Loading forecast…</span></div>
+        </div>
+        <div class="wx-days" aria-label="Next days"></div>
+        <div class="wx-cta"><span>Weather turning and the AC or heat acting up?</span><a href="tel:+17029303907">Call (702) 930-3907</a></div>
+        <span class="wx-src">Forecast: National Weather Service</span>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
@@ -92,10 +107,13 @@
         <p><a href="../services/">Services</a></p>
         <p><a href="../about/">About</a></p>
         <p><a href="../reviews/">Reviews</a></p>
+        <p><a href="../faq/">FAQ</a></p>
         <p><a href="../contact/">Contact</a></p>
         <p><a href="https://www.facebook.com/BuenosAiresAC/">Facebook</a></p>
+        <p><a href="https://www.facebook.com/BuenosAiresAC/reviews">Facebook reviews</a></p>
         <p><a href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2">Yelp</a></p>
         <p><a href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092">BBB profile</a></p>
+        <p><a href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html">HomeAdvisor</a></p>
       </div>
     </div>
     <div class="wrap legal">© 2026 Buenos Aires Air Conditioning & Heating, Inc. Concept mockup, not the live website.</div>
@@ -104,6 +122,36 @@
     <a class="call" href="tel:+17029303907">(702) 930-3907</a>
     <a class="sched" href="../contact/">Schedule</a>
   </div>
+  
+  <div class="chat-demo" data-chat-demo>
+    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">Chat example</button>
+    <section class="chat-panel" id="chat-panel" data-chat-panel hidden>
+      <header class="chat-head">
+        <div>
+          <strong>Vendasta chat example</strong>
+          <p>Example only. This demo is not connected to a Vendasta account and does not send messages or place calls.</p>
+        </div>
+        <button class="chat-close" type="button" data-chat-close aria-label="Close chat example">×</button>
+      </header>
+      <label class="chat-lang">Language
+        <select data-chat-lang></select>
+      </label>
+      <div class="chat-log" data-chat-log aria-live="polite"></div>
+      <div class="chat-phone">
+        <strong>Phone receptionist example</strong>
+        <p data-chat-phone></p>
+      </div>
+      <form class="chat-form" data-chat-form>
+        <input data-chat-input type="text" maxlength="140" placeholder="Type a sample message" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+      <p class="fine">This example stays on this page. Nothing is sent.</p>
+    </section>
+  </div>
+
   <script src="../js/site.js"></script>
+  <script src="../js/chat-demo.js" defer></script>
+  <script src="../js/weather.js" defer></script>
+  
 </body>
 </html>

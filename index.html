@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-page="en-home">
+<html lang="en" data-home="true" data-page="en-home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,10 +38,13 @@
   <div class="mock-bar">Website mockup · concept redesign · not the live site</div>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="./">
-        <img src="assets/logo.png" alt="Buenos Aires Cooling & Heating" width="220" height="67">
+      <a class="brand" href="./" aria-label="Buenos Aires Cooling & Heating">
+        <span class="brand-lockup">
+          <img class="logo-sun" src="assets/logo-sun.png" alt="">
+          <img class="logo-word" src="assets/logo-word.png" alt="Buenos Aires Cooling & Heating">
+        </span>
       </a>
-      <nav class="nav" aria-label="Primary"><a href="services/">Services</a><a href="about/">About</a><a href="reviews/">Reviews</a><a href="service-areas/">Service areas</a><a href="contact/">Contact</a></nav>
+      <nav class="nav" aria-label="Primary"><a href="services/">Services</a><a href="service-areas/">Service areas</a><a href="faq/">FAQ</a><a href="contact/">Contact</a></nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language">
           <a href="./" hreflang="en" lang="en" aria-current="true">EN</a>
@@ -59,6 +62,27 @@
   <main id="main">
 
     <section class="hero">
+      <div class="badge-bar" aria-label="Trust badges and reviews">
+        <div class="badge-pill">
+          <a class="badge-total" href="#review-total"><strong>600+</strong><span>600+ reviews</span><em>Google, Yelp, HomeAdvisor, BBB, and Facebook</em></a>
+          <div class="badge-google">
+            <img src="assets/badges/google.png" alt="">
+            <span>4.8 Stars on Google</span>
+            <img class="badge-stars" src="assets/badges/stars.svg" alt="">
+          </div>
+          <img class="badge-img" src="assets/badges/expertise.png" alt="Expertise: Best AC Repair Companies in Las Vegas 2021">
+          <a href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092"><img class="badge-img badge-bbb" src="assets/badges/bbb.png" alt="BBB Accredited Business"></a>
+          <a href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html"><img class="badge-img" src="assets/badges/homeadvisor.png" alt="HomeAdvisor Screened and Approved"></a>
+          <a href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html"><img class="badge-img" src="assets/badges/homeadvisor-1year.png" alt="HomeAdvisor 1 Year Screened and Approved"></a>
+          <img class="badge-img" src="assets/badges/porch.png" alt="Best of 2020 HVAC Contractors in Las Vegas, NV on Porch">
+          <div class="badge-links">
+            <a href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092">BBB profile</a>
+            <a href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2">Yelp</a>
+            <a href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html">HomeAdvisor</a>
+            <a href="https://www.facebook.com/BuenosAiresAC/reviews">Facebook reviews</a>
+          </div>
+        </div>
+      </div>
       <div class="wrap hero-grid">
         <div>
           <p class="kicker">Las Vegas HVAC · Since 2003 · Bilingual team</p>
@@ -66,17 +90,64 @@
           <p class="lead">Buenos Aires Cooling & Heating has served Las Vegas since 2003 with a bilingual team and 24/7 emergency AC repair. Let’s Make Something Buenos!</p>
           <div class="actions">
             <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
-            <a class="btn btn-light" href="contact/">Schedule service</a>
+            <a class="btn btn-light" href="#quote">Schedule service</a>
           </div>
-          <div class="trust-row"><span class="chip">4.8 stars on Google</span><span class="chip">338+ reviews</span><span class="chip">BBB accredited</span><span class="chip">English & Spanish</span></div>
+          <div class="trust-row"><span class="chip">600+ reviews</span><span class="chip">4.8 stars on Google</span><span class="chip">BBB A+ accredited</span><span class="chip">English & Spanish</span></div>
         </div>
-        <div class="hero-photo">
-          <img src="assets/site-branded-van.jpg" alt="Buenos Aires branded service van in Las Vegas">
+        <div class="hero-stage" data-hero-stage>
+          <img class="hero-fallback" src="assets/site-branded-van.jpg" alt="Buenos Aires branded service van in Las Vegas">
+          <canvas data-hero-canvas aria-hidden="true"></canvas>
           <div class="hero-badge">24/7 emergency AC repair</div>
+          <p class="hero-hint">Move the pointer to turn the unit</p>
         </div>
       </div>
     </section>
-    <div class="wrap stats"><div class="stat"><b>Since 2003</b><span>Serving the community</span></div><div class="stat"><b>4.8 stars</b><span>Google rating</span></div><div class="stat"><b>338+</b><span>Google reviews</span></div><div class="stat"><b>24/7</b><span>Emergency service</span></div></div>
+    <div class="wrap stats"><div class="stat"><b>Since 2003</b><span>Serving the community</span></div><div class="stat"><b>600+</b><span>Reviews online</span></div><div class="stat"><b>4.8 stars</b><span>Google rating</span></div><div class="stat"><b>24/7</b><span>Emergency service</span></div></div>
+    <div class="wrap book-bar">
+      <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
+      <a class="btn btn-secondary" href="#quote">Schedule service</a>
+      <a class="btn btn-secondary" href="#faq">FAQ</a>
+    </div>
+    <section class="section review-total" id="review-total">
+      <div class="wrap review-total-grid">
+        <div>
+          <p class="kicker">Reviews found online</p>
+          <p class="review-total-num">600+</p>
+          <h2>600+ reviews across Google, Yelp, HomeAdvisor, BBB, and Facebook</h2>
+          <p class="lead">Those five profiles add up to 624 reviews. Each platform is counted once. Other directories that repeat the Google reviews are not added again.</p>
+          <p class="fine">Google’s 542 reviews and 4.8 stars are Birdeye’s Google count. Facebook shows 82% recommend from 7 reviews. BBB is A+ accredited.</p>
+        </div>
+        <div class="review-breakdown"><div class="review-platform"><b>542 reviews</b><span>Google</span><em>4.8 stars</em></div><a class="review-platform" href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2"><b>67 reviews</b><span>Yelp</span><em>4.3 stars</em></a><a class="review-platform" href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html"><b>6 reviews</b><span>HomeAdvisor</span><em>4.9 stars</em></a><a class="review-platform" href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092"><b>2 customer reviews</b><span>BBB</span><em>A+ accredited</em></a><a class="review-platform" href="https://www.facebook.com/BuenosAiresAC/reviews"><b>7 reviews</b><span>Facebook</span><em>82% recommend</em></a></div>
+      </div>
+    </section>
+    <section class="section chat-intro" id="chat-example">
+      <div class="wrap chat-intro-grid">
+        <div>
+          <p class="kicker">Vendasta example</p>
+          <h2>Example chat in 40 languages, with a phone receptionist sample</h2>
+          <p class="lead">Vendasta documents that its AI Chat Receptionist can respond in over 40 languages. This mockup shows 40 of those languages in an example chat widget. Choose a language to read a sample conversation, and see the same language in an example greeting for an AI receptionist that answers the phone.</p>
+          <p class="fine">Example only. This demo is not connected to a Vendasta account and does not send messages or place calls.</p>
+          <div class="actions"><button class="btn btn-primary" type="button" data-chat-open>Open the chat example</button></div>
+        </div>
+        <div class="lang-cloud" data-lang-cloud aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="section cool-section" id="comfort">
+      <div class="wrap cool-demo">
+        <div>
+          <p class="kicker">Cooling visual</p>
+          <h2>See the airflow shift from warm to cool</h2>
+          <p class="lead">Drag the control to speed up the fan and change the airflow from warm desert air to cool blue air.</p>
+        </div>
+        <div class="cool-panel">
+          <p class="cool-readout" data-cool-readout>Warm air</p>
+          <label class="cool-label" for="cool-range">Cooling visual</label>
+          <input id="cool-range" data-cool-range type="range" min="0" max="100" value="58">
+          <div class="cool-scale"><span>Warm air</span><span>Cool air</span></div>
+          <p class="fine">Visual demo only. It does not measure temperature or system performance.</p>
+        </div>
+      </div>
+    </section>
     <section class="section" id="services">
       <div class="wrap">
         <div class="section-head">
@@ -84,11 +155,11 @@
           <h2>AC, heating, and indoor air quality for Las Vegas</h2>
           <p class="lead">Air conditioning repair, heating repair, indoor air quality, commercial HVAC, and emergency service across Las Vegas and nearby communities.</p>
         </div>
-        <div class="cards"><article class="card"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 7l14 10M19 7 5 17M4 12h16"/></svg></div><h3>AC repair in Las Vegas</h3><p>AC repair, installation, replacement, maintenance, and tune-ups for cooling systems of all sizes.</p><a class="more" href="ac-repair-las-vegas/">Learn more</a></article>
-<article class="card"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c2 3 2 5 0 8 3-1 5 1 5 4a5 5 0 1 1-10 0c0-3 2-5 5-4-2-3-2-5 0-8z"/></svg></div><h3>Heating repair in Las Vegas</h3><p>Heating repair, furnace repair, heater installation, and heating system replacement when desert nights turn cold.</p><a class="more" href="heating-repair-las-vegas/">Learn more</a></article>
-<article class="card"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M4 9c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></div><h3>Indoor air quality</h3><p>Duct cleaning, filtration upgrades, humidity control, and ventilation for healthier indoor comfort.</p><a class="more" href="indoor-air-quality/">Learn more</a></article>
-<article class="card"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V6l8-3 8 3v14"/><path d="M9 20v-6h6v6"/></svg></div><h3>Commercial HVAC</h3><p>Commercial HVAC repair, installation, maintenance, and replacement for Las Vegas properties.</p><a class="more" href="commercial-hvac/">Learn more</a></article>
-<article class="card emergency"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></div><h3>24/7 emergency AC repair</h3><p>Day or night, call for emergency AC repair in Las Vegas and urgent heating repair nearby.</p><a class="more" href="tel:+17029303907">Call now</a></article></div>
+        <div class="cards"><article class="card" data-tilt><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 7l14 10M19 7 5 17M4 12h16"/></svg></div><h3>AC repair in Las Vegas</h3><p>AC repair, installation, replacement, maintenance, and tune-ups for cooling systems of all sizes.</p><a class="more" href="ac-repair-las-vegas/">Learn more</a></article>
+<article class="card" data-tilt><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c2 3 2 5 0 8 3-1 5 1 5 4a5 5 0 1 1-10 0c0-3 2-5 5-4-2-3-2-5 0-8z"/></svg></div><h3>Heating repair in Las Vegas</h3><p>Heating repair, furnace repair, heater installation, and heating system replacement when desert nights turn cold.</p><a class="more" href="heating-repair-las-vegas/">Learn more</a></article>
+<article class="card" data-tilt><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M4 9c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></div><h3>Indoor air quality</h3><p>Duct cleaning, filtration upgrades, humidity control, and ventilation for healthier indoor comfort.</p><a class="more" href="indoor-air-quality/">Learn more</a></article>
+<article class="card" data-tilt><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V6l8-3 8 3v14"/><path d="M9 20v-6h6v6"/></svg></div><h3>Commercial HVAC</h3><p>Commercial HVAC repair, installation, maintenance, and replacement for Las Vegas properties.</p><a class="more" href="commercial-hvac/">Learn more</a></article>
+<article class="card emergency" data-tilt><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></div><h3>24/7 emergency AC repair</h3><p>Day or night, call for emergency AC repair in Las Vegas and urgent heating repair nearby.</p><a class="more" href="tel:+17029303907">Call now</a></article></div>
       </div>
     </section>
     <section class="section alt" id="why">
@@ -98,7 +169,7 @@
           <p class="kicker">Why choose us</p>
           <h2>Local HVAC help when Las Vegas comfort can’t wait</h2>
           <p class="lead">A locally owned, English- and Spanish-speaking HVAC company serving Las Vegas since 2003.</p>
-          <div class="why-list"><div class="why-item"><h3>Fast 24/7 emergency repairs</h3><p>Emergency AC repair in Las Vegas and urgent HVAC help after hours.</p></div><div class="why-item"><h3>Warranty on all installs</h3><p>All installations include warranty coverage. Contact us for details.</p></div><div class="why-item"><h3>Bilingual, local team</h3><p>Clear communication in English or Spanish.</p></div><div class="why-item"><h3>No-pressure, honest service</h3><p>Straightforward pricing on AC repair, HVAC replacement, and heating installation, without gimmicks.</p></div><div class="why-item"><h3>Hundreds of 5-star reviews</h3><p>Homeowners in Las Vegas, North Las Vegas, and Henderson trust this team for heating and air conditioning.</p></div></div>
+          <div class="why-list"><div class="why-item"><h3>Fast 24/7 emergency repairs</h3><p>Emergency AC repair in Las Vegas and urgent HVAC help after hours.</p></div><div class="why-item"><h3>Warranty on all installs</h3><p>All installations include warranty coverage. Contact us for details.</p></div><div class="why-item"><h3>Bilingual, local team</h3><p>Clear communication in English or Spanish.</p></div><div class="why-item"><h3>No-pressure, honest service</h3><p>Straightforward pricing on AC repair, HVAC replacement, and heating installation, without gimmicks.</p></div><div class="why-item"><h3>600+ reviews online</h3><p>Google, Yelp, HomeAdvisor, BBB, and Facebook together list 624 reviews. BBB is A+ accredited.</p></div></div>
         </div>
       </div>
     </section>
@@ -107,9 +178,15 @@
         <div class="section-head">
           <p class="kicker">Reviews</p>
           <h2>Las Vegas HVAC reviews from the current website</h2>
-          <div class="rating-line"><strong>4.8 ★</strong><span>338+ reviews</span>
-            <a class="bbb-link" href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092"><img src="assets/bbb.png" alt="BBB Accredited Business"></a>
+          <div class="rating-line"><strong>600+</strong><span>600+ reviews across Google, Yelp, HomeAdvisor, BBB, and Facebook</span>
+            <a class="bbb-link" href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092"><img src="assets/bbb.png" alt="BBB Accredited, A+ rating"></a>
           </div>
+          <p class="profile-links"><span>BBB Accredited, A+ rating</span>
+            <a href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092">BBB profile</a>
+            <a href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2">Yelp</a>
+            <a href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html">HomeAdvisor</a>
+            <a href="https://www.facebook.com/BuenosAiresAC/reviews">Facebook reviews</a>
+          </p>
           <p class="review-note">Quotes below are taken from reviews published on the current Buenos Aires website. They are shown here as published.</p>
         </div>
         <div class="reviews"><article class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote lang="en">Excellent experience and like the job</blockquote><cite>Esteban F.</cite></article>
@@ -126,8 +203,108 @@
           <h2>HVAC service in Las Vegas, Henderson, and nearby communities</h2>
           <p class="lead">Service areas named by the company: Las Vegas, North Las Vegas, Henderson, Summerlin, Green Valley, and Paradise.</p>
         </div>
-        <div class="areas"><div class="area">Las Vegas</div><div class="area">North Las Vegas</div><div class="area">Henderson</div><div class="area">Summerlin</div><div class="area">Green Valley</div><div class="area">Paradise</div></div>
+        <div class="service-map" data-service-map>
+          <div class="map-stage">
+            <svg data-map-svg viewBox="0 0 100 100" role="img" aria-label="HVAC service in Las Vegas, Henderson, and nearby communities"></svg>
+            <button class="map-mascot" type="button" data-map-mascot aria-expanded="false" aria-controls="mascot-bubble" aria-label="Ask the Buenos Aires mascot">
+              <img src="assets/mascot-hq.png" alt="">
+            </button>
+            <div class="mascot-bubble" id="mascot-bubble" data-mascot-bubble hidden>
+              <button class="mascot-close" type="button" data-mascot-close aria-label="Close mascot help">×</button>
+              <p>Need a hand? I can point you to a homeowner tip, the chat example, or booking.</p>
+              <div class="mascot-actions">
+                <a href="#tips">DIY tips</a>
+                <button type="button" data-chat-open>Chat example</button>
+                <a href="#quote">Schedule service</a>
+                <a href="tel:+17029303907">(702) 930-3907</a>
+              </div>
+            </div>
+            <div class="map-hq-label"><strong>Headquarters</strong><span>5200 Vegas Drive, Las Vegas, NV 89108</span></div>
+          </div>
+          <div class="map-side">
+            <p class="map-hint">Choose an area to highlight it on the map.</p>
+            <div class="map-picks" data-map-picks></div>
+            <p class="map-selected" data-map-selected></p>
+            <p class="fine">Mockup map of the service areas named by the company. The mascot marks headquarters. Tap the mascot for a quick tip, the chat example, or booking.</p>
+          </div>
+        </div>
         <div class="actions"><a class="btn btn-secondary" href="service-areas/">View service areas</a></div>
+      </div>
+    </section>
+    <section class="section alt" id="tips">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Homeowner tips</p>
+          <h2>What to check before you call</h2>
+          <p class="lead">Pick a common problem. Each tip says what you can safely check at home and when to call Buenos Aires.</p>
+        </div>
+        <div class="tips" data-tips>
+          <div class="tip-tabs" role="tablist"><button class="tip-tab" type="button" role="tab" id="tip-tab-warm" aria-controls="tip-panel-warm" aria-selected="true">AC blowing warm air</button><button class="tip-tab" type="button" role="tab" id="tip-tab-filter" aria-controls="tip-panel-filter" aria-selected="false">Filter changes in desert dust</button><button class="tip-tab" type="button" role="tab" id="tip-tab-thermostat" aria-controls="tip-panel-thermostat" aria-selected="false">Thermostat settings for Las Vegas heat</button><button class="tip-tab" type="button" role="tab" id="tip-tab-bills" aria-controls="tip-panel-bills" aria-selected="false">High energy bills</button><button class="tip-tab" type="button" role="tab" id="tip-tab-heat" aria-controls="tip-panel-heat" aria-selected="false">Heater not working</button><button class="tip-tab" type="button" role="tab" id="tip-tab-replace" aria-controls="tip-panel-replace" aria-selected="false">When to repair or replace</button><button class="tip-tab" type="button" role="tab" id="tip-tab-iaq" aria-controls="tip-panel-iaq" aria-selected="false">Indoor air quality</button><button class="tip-tab" type="button" role="tab" id="tip-tab-emergency" aria-controls="tip-panel-emergency" aria-selected="false">Emergency warning signs</button></div>
+          <div class="tip-panels"><article class="tip-panel" role="tabpanel" id="tip-panel-warm" aria-labelledby="tip-tab-warm">
+            <h3>AC blowing warm air</h3>
+            <details open><summary>Safe to check</summary><p>Set the thermostat to Cool and a few degrees below the room temperature. Check that the filter is not packed with desert dust, the outdoor unit is not blocked by leaves or debris, and the breaker has not tripped. If a breaker tripped, reset it once.</p></details>
+            <details open><summary>When to call</summary><p>Call if the air stays warm, ice forms on the refrigerant lines, you smell burning, or the breaker trips again. Do not open the electrical panel or handle refrigerant.</p></details>
+            <p><a class="btn btn-secondary" href="ac-repair-las-vegas/">Matching service</a>
+            <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a></p>
+          </article><article class="tip-panel" role="tabpanel" id="tip-panel-filter" aria-labelledby="tip-tab-filter" hidden>
+            <h3>Filter changes in desert dust</h3>
+            <details open><summary>Safe to check</summary><p>Look at the filter once a month, and more often during dusty or windy weather. Replace it when it looks gray or clogged, and match the size printed on the filter frame.</p></details>
+            <details open><summary>When to call</summary><p>Call if airflow stays weak after a clean filter, or dust keeps building up soon after you change it.</p></details>
+            <p><a class="btn btn-secondary" href="indoor-air-quality/">Matching service</a>
+            <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a></p>
+          </article><article class="tip-panel" role="tabpanel" id="tip-panel-thermostat" aria-labelledby="tip-tab-thermostat" hidden>
+            <h3>Thermostat settings for Las Vegas heat</h3>
+            <details open><summary>Safe to check</summary><p>A common starting point is about 78°F when you are home, and a few degrees higher when you are away. Keep the thermostat out of direct sun, and make sure supply vents are open.</p></details>
+            <details open><summary>When to call</summary><p>Call if the system cannot hold the setting, short-cycles, or one part of the house stays much hotter than the rest.</p></details>
+            <p><a class="btn btn-secondary" href="ac-repair-las-vegas/">Matching service</a>
+            <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a></p>
+          </article><article class="tip-panel" role="tabpanel" id="tip-panel-bills" aria-labelledby="tip-tab-bills" hidden>
+            <h3>High energy bills</h3>
+            <details open><summary>Safe to check</summary><p>Check for a dirty filter, a thermostat schedule that cools an empty house, closed or blocked vents, and doors or windows left open while the system runs.</p></details>
+            <details open><summary>When to call</summary><p>Call if the bill stays high after those checks, or the system runs almost constantly to keep up.</p></details>
+            <p><a class="btn btn-secondary" href="ac-repair-las-vegas/">Matching service</a>
+            <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a></p>
+          </article><article class="tip-panel" role="tabpanel" id="tip-panel-heat" aria-labelledby="tip-tab-heat" hidden>
+            <h3>Heater not working</h3>
+            <details open><summary>Safe to check</summary><p>Set the thermostat to Heat and above the room temperature. Check the filter and whether the breaker tripped once. If you smell gas, leave the building and contact the gas utility or emergency services.</p></details>
+            <details open><summary>When to call</summary><p>Call Buenos Aires if there is still no heat after those checks, or the heater starts and stops without warming the house.</p></details>
+            <p><a class="btn btn-secondary" href="heating-repair-las-vegas/">Matching service</a>
+            <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a></p>
+          </article><article class="tip-panel" role="tabpanel" id="tip-panel-replace" aria-labelledby="tip-tab-replace" hidden>
+            <h3>When to repair or replace</h3>
+            <details open><summary>Safe to check</summary><p>Note how old the system is, whether repairs are becoming frequent, and whether some rooms never get comfortable. Write down what the system is doing before you call.</p></details>
+            <details open><summary>When to call</summary><p>Call for a repair visit when cooling or heating is unreliable. Ask about replacement only after a technician has seen the system. This mockup does not list prices.</p></details>
+            <p><a class="btn btn-secondary" href="services/">Matching service</a>
+            <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a></p>
+          </article><article class="tip-panel" role="tabpanel" id="tip-panel-iaq" aria-labelledby="tip-tab-iaq" hidden>
+            <h3>Indoor air quality</h3>
+            <details open><summary>Safe to check</summary><p>Check the filter, look for heavy dust at the supply vents, and notice whether rooms feel stuffy or unusually dry.</p></details>
+            <details open><summary>When to call</summary><p>Call if dust returns quickly, airflow is weak, or indoor air stays uncomfortable after a filter change.</p></details>
+            <p><a class="btn btn-secondary" href="indoor-air-quality/">Matching service</a>
+            <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a></p>
+          </article><article class="tip-panel" role="tabpanel" id="tip-panel-emergency" aria-labelledby="tip-tab-emergency" hidden>
+            <h3>Emergency warning signs</h3>
+            <details open><summary>Safe to check</summary><p>Turn the system off if you see smoke, sparks, or a burning smell, or if water is leaking near electrical parts. If you smell gas, leave and call emergency services.</p></details>
+            <details open><summary>When to call</summary><p>Call (702) 930-3907 for 24/7 emergency AC repair when the house cannot stay safe or comfortable, including no cooling during extreme heat.</p></details>
+            <p><a class="btn btn-secondary" href="emergency-ac-repair/">Matching service</a>
+            <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a></p>
+          </article></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2>Answers before you call or schedule</h2>
+          <p class="lead">Short answers from the current Buenos Aires website. For service, call or use the quote form on this page.</p>
+        </div>
+        <div class="faq-list"><details class="faq-item"><summary>What areas do you serve?</summary><p>Las Vegas, North Las Vegas, Henderson, Summerlin, Green Valley, and Paradise.</p></details><details class="faq-item"><summary>Do you offer emergency service?</summary><p>Yes. Emergency service is available 24/7. Call (702) 930-3907.</p></details><details class="faq-item"><summary>Do you speak Spanish?</summary><p>Yes. The team serves customers in English and Spanish.</p></details><details class="faq-item"><summary>What services do you provide?</summary><p>AC repair, heating repair, indoor air quality, commercial HVAC, and 24/7 emergency service.</p></details><details class="faq-item"><summary>Where are you located?</summary><p>5200 Vegas Drive, Las Vegas, NV 89108.</p></details><details class="faq-item"><summary>How do I schedule service?</summary><p>Call (702) 930-3907 or use the quote form on this site. This mockup form does not send your information.</p></details><details class="faq-item"><summary>Do installations include a warranty?</summary><p>The current website says installations include warranty coverage. Contact the company for details.</p></details><details class="faq-item"><summary>How long have you served Las Vegas?</summary><p>Buenos Aires has served the community since 2003.</p></details><details class="faq-item"><summary>How many reviews are listed online?</summary><p>Counted once per platform, Google, Yelp, HomeAdvisor, BBB, and Facebook list 624 reviews, highlighted here as 600+. Google has 542 reviews at 4.8 stars, Yelp has 67 reviews at 4.3 stars, HomeAdvisor has 6 reviews at 4.9 stars, BBB has 2 customer reviews, and Facebook has 7 reviews with 82% recommend. BBB is A+ accredited.</p></details></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
+          <a class="btn btn-secondary" href="#quote">Schedule service</a>
+          <a class="btn btn-secondary" href="faq/">See all questions</a>
+        </div>
       </div>
     </section>
     <section class="section" id="quote">
@@ -173,8 +350,14 @@
           <li>Emergency service<br>24/7</li>
         </ul>
         <a class="bbb-link" href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092">
-          <img src="assets/bbb.png" alt="BBB Accredited Business">
+          <img src="assets/bbb.png" alt="BBB Accredited, A+ rating">
         </a>
+        <p class="profile-links"><span>BBB Accredited, A+ rating</span>
+            <a href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092">BBB profile</a>
+            <a href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2">Yelp</a>
+            <a href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html">HomeAdvisor</a>
+            <a href="https://www.facebook.com/BuenosAiresAC/reviews">Facebook reviews</a>
+          </p>
       </aside>
 </div>
       </div>
@@ -195,6 +378,18 @@
     </section>
 
 
+    <section class="wx" aria-label="Las Vegas weather" data-lat="36.1887" data-lon="-115.2123" data-lang="en" data-unavailable="Forecast unavailable right now">
+      <div class="wx-in">
+        <div class="wx-now">
+          <span class="wx-k">Local weather</span>
+          <b class="wx-city">Las Vegas, NV</b>
+          <div class="wx-cur"><span class="wx-ico" aria-hidden="true"></span><span class="wx-temp"></span><span class="wx-desc">Loading forecast…</span></div>
+        </div>
+        <div class="wx-days" aria-label="Next days"></div>
+        <div class="wx-cta"><span>Weather turning and the AC or heat acting up?</span><a href="tel:+17029303907">Call (702) 930-3907</a></div>
+        <span class="wx-src">Forecast: National Weather Service</span>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
@@ -213,10 +408,13 @@
         <p><a href="services/">Services</a></p>
         <p><a href="about/">About</a></p>
         <p><a href="reviews/">Reviews</a></p>
+        <p><a href="faq/">FAQ</a></p>
         <p><a href="contact/">Contact</a></p>
         <p><a href="https://www.facebook.com/BuenosAiresAC/">Facebook</a></p>
+        <p><a href="https://www.facebook.com/BuenosAiresAC/reviews">Facebook reviews</a></p>
         <p><a href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2">Yelp</a></p>
         <p><a href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092">BBB profile</a></p>
+        <p><a href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html">HomeAdvisor</a></p>
       </div>
     </div>
     <div class="wrap legal">© 2026 Buenos Aires Air Conditioning & Heating, Inc. Concept mockup, not the live website.</div>
@@ -225,6 +423,39 @@
     <a class="call" href="tel:+17029303907">(702) 930-3907</a>
     <a class="sched" href="contact/">Schedule</a>
   </div>
+  
+  <div class="chat-demo" data-chat-demo>
+    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">Chat example</button>
+    <section class="chat-panel" id="chat-panel" data-chat-panel hidden>
+      <header class="chat-head">
+        <div>
+          <strong>Vendasta chat example</strong>
+          <p>Example only. This demo is not connected to a Vendasta account and does not send messages or place calls.</p>
+        </div>
+        <button class="chat-close" type="button" data-chat-close aria-label="Close chat example">×</button>
+      </header>
+      <label class="chat-lang">Language
+        <select data-chat-lang></select>
+      </label>
+      <div class="chat-log" data-chat-log aria-live="polite"></div>
+      <div class="chat-phone">
+        <strong>Phone receptionist example</strong>
+        <p data-chat-phone></p>
+      </div>
+      <form class="chat-form" data-chat-form>
+        <input data-chat-input type="text" maxlength="140" placeholder="Type a sample message" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+      <p class="fine">This example stays on this page. Nothing is sent.</p>
+    </section>
+  </div>
+
   <script src="js/site.js"></script>
+  <script src="js/chat-demo.js" defer></script>
+  <script src="js/weather.js" defer></script>
+  <script src="js/three.min.js" defer></script>
+  <script src="js/hero3d.js" defer></script>
+  <script src="js/service-map.js" defer></script>
+  <script src="js/tips.js" defer></script>
 </body>
 </html>

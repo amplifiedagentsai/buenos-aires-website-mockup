@@ -38,10 +38,13 @@
   <div class="mock-bar">Maqueta conceptual · no es el sitio en vivo</div>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../../es/">
-        <img src="../../assets/logo.png" alt="Buenos Aires Cooling & Heating" width="220" height="67">
+      <a class="brand" href="../../es/" aria-label="Buenos Aires Cooling & Heating">
+        <span class="brand-lockup">
+          <img class="logo-sun" src="../../assets/logo-sun.png" alt="">
+          <img class="logo-word" src="../../assets/logo-word.png" alt="Buenos Aires Cooling & Heating">
+        </span>
       </a>
-      <nav class="nav" aria-label="Primary"><a href="../../es/servicios/">Servicios</a><a href="../../es/nosotros/">Nosotros</a><a href="../../es/resenas/">Reseñas</a><a href="../../es/areas-de-servicio/">Áreas de servicio</a><a href="../../es/contacto/">Contacto</a></nav>
+      <nav class="nav" aria-label="Primary"><a href="../../es/servicios/">Servicios</a><a href="../../es/areas-de-servicio/">Áreas</a><a href="../../es/preguntas/">Preguntas</a><a href="../../es/contacto/">Contacto</a></nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Idioma">
           <a href="../../heating-repair-las-vegas/" hreflang="en" lang="en">EN</a>
@@ -74,6 +77,18 @@
       </div>
     </section>
 
+    <section class="wx" aria-label="Clima en Las Vegas" data-lat="36.1887" data-lon="-115.2123" data-lang="es" data-unavailable="El pronóstico no está disponible ahora">
+      <div class="wx-in">
+        <div class="wx-now">
+          <span class="wx-k">Clima local</span>
+          <b class="wx-city">Las Vegas, NV</b>
+          <div class="wx-cur"><span class="wx-ico" aria-hidden="true"></span><span class="wx-temp"></span><span class="wx-desc">Cargando el pronóstico…</span></div>
+        </div>
+        <div class="wx-days" aria-label="Próximos días"></div>
+        <div class="wx-cta"><span>¿Cambió el clima y el aire o la calefacción están fallando?</span><a href="tel:+17029303907">Llamar (702) 930-3907</a></div>
+        <span class="wx-src">Pronóstico: Servicio Meteorológico Nacional</span>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
@@ -92,10 +107,13 @@
         <p><a href="../../es/servicios/">Servicios</a></p>
         <p><a href="../../es/nosotros/">Nosotros</a></p>
         <p><a href="../../es/resenas/">Reseñas</a></p>
+        <p><a href="../../es/preguntas/">Preguntas</a></p>
         <p><a href="../../es/contacto/">Contacto</a></p>
         <p><a href="https://www.facebook.com/BuenosAiresAC/">Facebook</a></p>
+        <p><a href="https://www.facebook.com/BuenosAiresAC/reviews">Reseñas de Facebook</a></p>
         <p><a href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2">Yelp</a></p>
         <p><a href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092">Perfil de BBB</a></p>
+        <p><a href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html">HomeAdvisor</a></p>
       </div>
     </div>
     <div class="wrap legal">© 2026 Buenos Aires Air Conditioning & Heating, Inc. Maqueta conceptual, no es el sitio web en vivo.</div>
@@ -104,6 +122,36 @@
     <a class="call" href="tel:+17029303907">(702) 930-3907</a>
     <a class="sched" href="../../es/contacto/">Programar</a>
   </div>
+  
+  <div class="chat-demo" data-chat-demo>
+    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">Ejemplo de chat</button>
+    <section class="chat-panel" id="chat-panel" data-chat-panel hidden>
+      <header class="chat-head">
+        <div>
+          <strong>Ejemplo de chat de Vendasta</strong>
+          <p>Solo un ejemplo. Esta demostración no está conectada a una cuenta de Vendasta y no envía mensajes ni hace llamadas.</p>
+        </div>
+        <button class="chat-close" type="button" data-chat-close aria-label="Cerrar el ejemplo de chat">×</button>
+      </header>
+      <label class="chat-lang">Idioma
+        <select data-chat-lang></select>
+      </label>
+      <div class="chat-log" data-chat-log aria-live="polite"></div>
+      <div class="chat-phone">
+        <strong>Ejemplo de recepcionista telefónica</strong>
+        <p data-chat-phone></p>
+      </div>
+      <form class="chat-form" data-chat-form>
+        <input data-chat-input type="text" maxlength="140" placeholder="Escriba un mensaje de muestra" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Enviar</button>
+      </form>
+      <p class="fine">Este ejemplo se queda en esta página. No se envía nada.</p>
+    </section>
+  </div>
+
   <script src="../../js/site.js"></script>
+  <script src="../../js/chat-demo.js" defer></script>
+  <script src="../../js/weather.js" defer></script>
+  
 </body>
 </html>

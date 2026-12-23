@@ -121,6 +121,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://amplifiedagentsai.github.io/buenos-aires-website-mockup/service-areas/"/>
   </url>
   <url>
+    <loc>https://amplifiedagentsai.github.io/buenos-aires-website-mockup/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amplifiedagentsai.github.io/buenos-aires-website-mockup/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amplifiedagentsai.github.io/buenos-aires-website-mockup/es/preguntas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amplifiedagentsai.github.io/buenos-aires-website-mockup/faq/"/>
+  </url>
+  <url>
+    <loc>https://amplifiedagentsai.github.io/buenos-aires-website-mockup/es/preguntas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amplifiedagentsai.github.io/buenos-aires-website-mockup/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amplifiedagentsai.github.io/buenos-aires-website-mockup/es/preguntas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amplifiedagentsai.github.io/buenos-aires-website-mockup/faq/"/>
+  </url>
+  <url>
     <loc>https://amplifiedagentsai.github.io/buenos-aires-website-mockup/contact/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://amplifiedagentsai.github.io/buenos-aires-website-mockup/contact/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://amplifiedagentsai.github.io/buenos-aires-website-mockup/es/contacto/"/>
