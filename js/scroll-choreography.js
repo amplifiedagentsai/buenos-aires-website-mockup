@@ -39,11 +39,13 @@
     progressBar.style.width = (pageProgress() * 100).toFixed(2) + "%";
   }
 
+  var heroBorn = performance.now();
   function updateHero() {
     if (!hero || !heroBg || reduceMotion) return;
     var rect = hero.getBoundingClientRect();
     var p = clamp(-rect.top / Math.max(rect.height, 1), 0, 1);
-    var scale = 1 + p * 0.08;
+    var breath = 1 + 0.06 * (0.5 + 0.5 * Math.sin((performance.now() - heroBorn) / 4200));
+    var scale = breath + p * 0.02;
     var y = p * 26;
     heroBg.style.transform = "translate3d(0," + y.toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")";
   }
@@ -109,7 +111,10 @@
   }
 
   function resetStackedShowcase() {
-    if (frame) frame.style.transform = "";
+    if (frame) {
+      frame.style.transform = "";
+      frame.style.boxShadow = "";
+    }
     if (bar) bar.style.height = "0%";
     beats.forEach(function (beat) {
       beat.classList.add("is-live");
@@ -130,10 +135,11 @@
     }
     var progress = showcaseProgress();
     var active = beatIndex(progress);
-    var frameScale = 0.88 + progress * 0.15;
-    var rotY = (progress - 0.5) * 7;
-    var rotX = (0.5 - progress) * 3.2;
-    frame.style.transform = "rotateX(" + rotX.toFixed(2) + "deg) rotateY(" + rotY.toFixed(2) + "deg) scale(" + frameScale.toFixed(4) + ")";
+    var frameScale = 0.84 + progress * 0.22;
+    var rotY = (progress - 0.5) * 16;
+    var rotX = (0.5 - progress) * 9;
+    frame.style.transform = "perspective(1400px) rotateX(" + rotX.toFixed(2) + "deg) rotateY(" + rotY.toFixed(2) + "deg) scale(" + frameScale.toFixed(4) + ")";
+    frame.style.boxShadow = "0 28px 60px rgba(0,6,20,0.38), 0 0 " + (28 + progress * 36).toFixed(0) + "px rgba(84,182,255," + (0.22 + progress * 0.28).toFixed(2) + "), 0 0 " + (18 + progress * 24).toFixed(0) + "px rgba(233,112,0," + (0.16 + progress * 0.22).toFixed(2) + ")";
     if (bar) bar.style.height = (progress * 100).toFixed(2) + "%";
     setChapter(active);
 
@@ -148,7 +154,7 @@
         var t = easeOut(clamp((local - pillIndex * 0.12) / 0.3, 0, 1)) * fade;
         var dx = pillIndex === 1 ? 28 : -28;
         pill.style.opacity = t.toFixed(3);
-        pill.style.transform = "translate3d(" + ((1 - t) * dx).toFixed(2) + "px," + ((1 - t) * 16).toFixed(2) + "px,0) scale(" + (0.86 + t * 0.14).toFixed(3) + ")";
+        pill.style.transform = "translate3d(" + ((1 - t) * dx).toFixed(2) + "px," + ((1 - t) * 18).toFixed(2) + "px," + ((1 - t) * 48).toFixed(2) + "px) rotateY(" + ((1 - t) * (pillIndex === 1 ? 18 : -18)).toFixed(2) + "deg) scale(" + (0.82 + t * 0.18).toFixed(3) + ")";
       });
     });
   }
@@ -244,8 +250,31 @@
     });
   });
 
+  var lead = document.querySelector("[data-hero-tilt]");
+  if (lead && !reduceMotion) {
+    lead.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") return;
+      var rect = lead.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width;
+      var y = (event.clientY - rect.top) / rect.height;
+      lead.style.transform = "perspective(1100px) rotateX(" + ((0.5 - y) * 12).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 14).toFixed(2) + "deg) translateY(-4px)";
+      lead.style.setProperty("--sheen-x", (x * 100).toFixed(1) + "%");
+      lead.style.setProperty("--sheen-y", (y * 100).toFixed(1) + "%");
+    });
+    lead.addEventListener("pointerleave", function () {
+      lead.style.transform = "";
+    });
+  }
+
+  function breathe() {
+    if (reduceMotion) return;
+    updateHero();
+    window.requestAnimationFrame(breathe);
+  }
+
   setupPops();
   frameLoop();
+  if (!reduceMotion) window.requestAnimationFrame(breathe);
   window.addEventListener("scroll", requestTick, { passive: true });
   window.addEventListener("resize", requestTick);
   if (pinMq.addEventListener) pinMq.addEventListener("change", requestTick);

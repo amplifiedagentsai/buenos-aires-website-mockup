@@ -207,13 +207,14 @@
       }
     }
 
-    if (window.matchMedia("(pointer: fine)").matches) {
+    if (!window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: hover)").matches) {
       document.querySelectorAll("[data-tilt]").forEach(function (card) {
         card.addEventListener("pointermove", function (event) {
+          if (event.pointerType === "touch") return;
           var rect = card.getBoundingClientRect();
           var x = (event.clientX - rect.left) / rect.width;
           var y = (event.clientY - rect.top) / rect.height;
-          card.style.transform = "perspective(900px) rotateX(" + ((0.5 - y) * 8).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 10).toFixed(2) + "deg) translateY(-4px)";
+          card.style.transform = "perspective(1000px) rotateX(" + ((0.5 - y) * 10).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 12).toFixed(2) + "deg) translateY(-4px)";
         });
         card.addEventListener("pointerleave", function () {
           card.style.transform = "";
