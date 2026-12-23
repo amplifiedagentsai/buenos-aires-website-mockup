@@ -20,15 +20,17 @@
   function applyTheme(theme, persist) {
     root.setAttribute("data-theme", theme);
     if (persist !== false) save("ba-theme", theme);
-    var btn = document.querySelector("[data-theme-toggle]");
-    if (!btn) return;
+    var buttons = document.querySelectorAll("[data-theme-toggle]");
+    if (!buttons.length) return;
     var dark = theme === "dark";
     var spanish = root.lang === "es";
-    btn.setAttribute("aria-label", dark
-      ? (spanish ? "Cambiar a modo claro" : "Switch to light mode")
-      : (spanish ? "Cambiar a modo oscuro" : "Switch to dark mode"));
-    var label = btn.querySelector("[data-theme-label]");
-    if (label) label.textContent = dark ? (spanish ? "Oscuro" : "Dark") : (spanish ? "Claro" : "Light");
+    buttons.forEach(function (btn) {
+      btn.setAttribute("aria-label", dark
+        ? (spanish ? "Cambiar a modo claro" : "Switch to light mode")
+        : (spanish ? "Cambiar a modo oscuro" : "Switch to dark mode"));
+      var label = btn.querySelector("[data-theme-label]");
+      if (label) label.textContent = dark ? (spanish ? "Oscuro" : "Dark") : (spanish ? "Claro" : "Light");
+    });
     document.dispatchEvent(new CustomEvent("ba-theme", { detail: theme }));
   }
 
@@ -49,12 +51,11 @@
     });
   });
 
-  var themeBtn = document.querySelector("[data-theme-toggle]");
-  if (themeBtn) {
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (themeBtn) {
     themeBtn.addEventListener("click", function () {
       applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
-  }
+  });
 
   var menuBtn = document.querySelector("[data-menu]");
   var header = document.querySelector(".site-header");

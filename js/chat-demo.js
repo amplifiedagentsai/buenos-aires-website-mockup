@@ -52,7 +52,8 @@
   var launch = root.querySelector(".chat-launch");
   var pageLang = document.documentElement.lang === "es" ? "es" : "en";
   var avatar = root.getAttribute("data-chat-avatar") || "";
-  var botName = pageLang === "es" ? "Buenos Aires" : "Buenos Aires";
+  var botName = root.getAttribute("data-chat-name") || "Pedro";
+  var welcome = root.getAttribute("data-chat-welcome") || "";
 
   function current() {
     return LANGS.filter(function (lang) { return lang.id === pageLang; })[0] || LANGS[0];
@@ -93,7 +94,7 @@
     stamp.className = "chat-date";
     stamp.textContent = new Date().toLocaleDateString(pageLang === "es" ? "es-US" : "en-US", { month: "short", day: "numeric", year: "numeric" });
     log.appendChild(stamp);
-    bubble(lang.phone, "bot", lang);
+    bubble(welcome || lang.phone, "bot", lang);
   }
 
   function setOpen(open) {
