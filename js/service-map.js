@@ -19,12 +19,12 @@
 
   var hq = project(36.188304, -115.212299);
   var areas = [
-    { id: "lv", name: "Las Vegas", lat: 36.1674, lon: -115.1484, rx: 16, ry: 13 },
-    { id: "nlv", name: "North Las Vegas", lat: 36.214, lon: -115.1215, rx: 13, ry: 10 },
-    { id: "hen", name: "Henderson", lat: 36.0395, lon: -115.025, rx: 14, ry: 11 },
-    { id: "sum", name: "Summerlin", lat: 36.1913, lon: -115.3019, rx: 11, ry: 10 },
-    { id: "gv", name: "Green Valley", lat: 36.042, lon: -115.0822, rx: 8, ry: 7 },
-    { id: "par", name: "Paradise", lat: 36.080, lon: -115.1475, rx: 9, ry: 8 }
+    { id: "lv", name: "Las Vegas", lat: 36.1674, lon: -115.1484, rx: 16, ry: 13, dx: 1, dy: 7 },
+    { id: "nlv", name: "North Las Vegas", lat: 36.214, lon: -115.1215, rx: 13, ry: 10, dx: 7, dy: -7 },
+    { id: "hen", name: "Henderson", lat: 36.0395, lon: -115.025, rx: 14, ry: 11, dx: 5, dy: 4 },
+    { id: "sum", name: "Summerlin", lat: 36.1913, lon: -115.3019, rx: 11, ry: 10, dx: 0, dy: 0 },
+    { id: "gv", name: "Green Valley", lat: 36.042, lon: -115.0822, rx: 8, ry: 7, dx: -8, dy: -3 },
+    { id: "par", name: "Paradise", lat: 36.080, lon: -115.1475, rx: 9, ry: 8, dx: 0, dy: 1 }
   ];
 
   function el(name, attrs) {
@@ -58,7 +58,7 @@
       fill: "#3ba1f3", "fill-opacity": "0.28", stroke: "#54b6ff", "stroke-width": "0.6"
     });
     var text = el("text", {
-      x: point.x, y: point.y, fill: "#f4f9fe", "font-size": "3.1", "text-anchor": "middle", "font-weight": "700"
+      x: point.x + (area.dx || 0), y: point.y + (area.dy || 0), fill: "#f4f9fe", "font-size": area.name.length > 12 ? "2.5" : "3.1", "text-anchor": "middle", "font-weight": "700"
     });
     text.textContent = area.name;
     group.appendChild(blob);
@@ -79,8 +79,19 @@
 
   mascot.style.left = hq.x + "%";
   mascot.style.top = hq.y + "%";
-  label.style.left = Math.min(hq.x + 6, 62) + "%";
-  label.style.top = Math.max(hq.y - 18, 4) + "%";
+  function placeHqLabel() {
+    if (window.innerWidth < 680) {
+      label.style.left = "8px";
+      label.style.top = "auto";
+      label.style.bottom = "8px";
+    } else {
+      label.style.bottom = "auto";
+      label.style.left = Math.max(hq.x - 24, 3) + "%";
+      label.style.top = Math.max(hq.y - 22, 3) + "%";
+    }
+  }
+  placeHqLabel();
+  window.addEventListener("resize", placeHqLabel);
 
   var bubble = root.querySelector("[data-mascot-bubble]");
   var closeBtn = root.querySelector("[data-mascot-close]");
