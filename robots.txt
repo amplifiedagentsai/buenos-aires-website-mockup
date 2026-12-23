@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amplifiedagentsai.github.io/buenos-aires-website-mockup/sitemap.xml
