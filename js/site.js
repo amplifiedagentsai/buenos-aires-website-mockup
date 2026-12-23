@@ -167,20 +167,7 @@
     });
   }
 
-  var heroVideo = document.querySelector(".hero-video");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (heroVideo) {
-    heroVideo.muted = true;
-    heroVideo.defaultMuted = true;
-    heroVideo.setAttribute("playsinline", "");
-    if (reduceMotion) {
-      heroVideo.pause();
-      heroVideo.removeAttribute("autoplay");
-    } else {
-      var playAttempt = heroVideo.play();
-      if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
-    }
-  }
   if (root.getAttribute("data-home") === "true" && !reduceMotion) {
     document.body.classList.add("motion-on");
     var reveals = document.querySelectorAll("main .section, main .cool-section");
