@@ -62,7 +62,119 @@
   <main id="main">
 
     <section class="hero">
-      <div class="badge-bar" aria-label="Trust badges and reviews">
+      <div class="wrap hero-top">
+        <div class="hero-copy">
+          <p class="kicker">Las Vegas HVAC · Since 2003 · Bilingual team</p>
+          <h1>AC repair and heating for Las Vegas homes and businesses</h1>
+          <p class="lead">Bilingual Las Vegas HVAC since 2003. Pick a problem, cool the visual, or call (702) 930-3907.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
+            <a class="btn btn-light" href="#quote">Schedule service</a>
+          </div>
+        </div>
+        <div class="hero-mascot-card">
+          <button class="hero-mascot" type="button" data-hero-mascot aria-label="Buenos Aires mascot">
+            <img src="assets/mascot-hq.png" alt="Buenos Aires mascot">
+          </button>
+          <div class="hero-greet">
+            <p class="hero-greet-line">Let’s Make Something Buenos!</p>
+            <p class="hero-greet-note">How can we help today?</p>
+            <div class="hero-quick">
+              <a href="tel:+17029303907">Call (702) 930-3907</a>
+              <button type="button" data-chat-open>Chat in 40 Languages</button>
+              <a href="#tips">DIY Quick Check</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-board">
+        <div class="hero-visual">
+          <div class="hero-stage" data-hero-stage>
+            <img class="hero-fallback" src="assets/site-branded-van.jpg" alt="Buenos Aires branded service van in Las Vegas">
+            <canvas data-hero-canvas aria-hidden="true"></canvas>
+            <div class="hero-badge">24/7 emergency AC repair</div>
+            <p class="hero-hint">Move the pointer to turn the unit</p>
+          </div>
+          <div class="hero-cool">
+            <div class="hero-cool-top">
+              <span>Vegas heat to indoor comfort</span>
+              <strong data-cool-readout>82°F</strong>
+            </div>
+            <div class="hero-cool-controls">
+              <button type="button" data-cool-set="0">112°F Vegas heat</button>
+              <input id="cool-range" data-cool-range type="range" min="0" max="100" value="72" aria-label="Vegas heat to indoor comfort">
+              <button type="button" data-cool-set="100">70°F indoor comfort</button>
+            </div>
+            <p class="fine">Visual demo only. The slider does not measure your home.</p>
+          </div>
+        </div>
+        <div class="hero-chat" data-hero-chat>
+          <p class="kicker">Vendasta example</p>
+          <h2>Try the chat in 40 languages</h2>
+          <div class="hero-chat-langs" role="group" aria-label="Language">
+            <button type="button" data-hero-lang="en" aria-pressed="false">EN</button>
+            <button type="button" data-hero-lang="es" aria-pressed="false">ES</button>
+            <button type="button" data-hero-lang="fr" aria-pressed="false">FR</button>
+            <button type="button" data-hero-lang="ja" aria-pressed="false">日本語</button>
+            <button type="button" data-hero-lang="zh-Hans" aria-pressed="false">中文</button>
+            <button type="button" data-hero-lang="ko" aria-pressed="false">한국어</button>
+          </div>
+          <p class="hero-chat-line" data-hero-chat-line></p>
+          <p class="hero-chat-phone">The AI phone receptionist can answer in those languages too.</p>
+          <p class="fine">Example only. Not connected to Vendasta. Nothing is sent.</p>
+          <button class="btn btn-primary" type="button" data-chat-open>Open the full chat</button>
+        </div>
+      </div>
+      <div class="wrap">
+        
+      <div class="hero-problems" data-problem-picker>
+        <div class="hero-problems-head">
+          <p class="kicker">Instant help</p>
+          <h2>What’s wrong with your AC?</h2>
+          <p>Choose a problem for one clear next step.</p>
+        </div>
+        <div class="problem-tiles"><button class="problem-tile" type="button" data-problem="warm" aria-pressed="false">AC blowing warm</button><button class="problem-tile" type="button" data-problem="replace" aria-pressed="false">New unit or change-out</button><button class="problem-tile" type="button" data-problem="noise" aria-pressed="false">Weird noise or leak</button><button class="problem-tile" type="button" data-problem="urgent" aria-pressed="false">24/7 emergency</button></div>
+        <div class="problem-answer" data-problem-panel="warm" hidden>
+              <p><strong>AC blowing warm.</strong> Set the thermostat to Cool, a few degrees below the room, and check that the filter is not packed with desert dust. Keep the outdoor unit clear.</p>
+              <p>If the air is still warm, call. Do not keep running a system that is not cooling.</p>
+              <div class="problem-actions">
+                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
+                <button class="btn btn-secondary" type="button" data-chat-open>Chat</button>
+                <a class="btn btn-secondary" href="#quote">Schedule service</a>
+                <a class="problem-more" href="ac-repair-las-vegas/">AC repair</a>
+              </div>
+            </div><div class="problem-answer" data-problem-panel="replace" hidden>
+              <p><strong>New unit or change-out.</strong> Note uneven cooling, frequent repairs, and the system age if you know it. A technician should confirm whether a repair or a replacement fits.</p>
+              <p>Schedule a visit to review options. Installations include warranty coverage. Contact the company for details.</p>
+              <div class="problem-actions">
+                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
+                <button class="btn btn-secondary" type="button" data-chat-open>Chat</button>
+                <a class="btn btn-secondary" href="#quote">Schedule service</a>
+                <a class="problem-more" href="ac-repair-las-vegas/">AC replacement</a>
+              </div>
+            </div><div class="problem-answer" data-problem-panel="noise" hidden>
+              <p><strong>Weird noise or leak.</strong> If you see water near the indoor unit, turn the system off if you can do so safely. Do not open the equipment cabinet.</p>
+              <p>Call for service. If you smell burning or see sparking, leave and contact emergency services.</p>
+              <div class="problem-actions">
+                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
+                <button class="btn btn-secondary" type="button" data-chat-open>Chat</button>
+                <a class="btn btn-secondary" href="#quote">Schedule service</a>
+                <a class="problem-more" href="ac-repair-las-vegas/">AC repair</a>
+              </div>
+            </div><div class="problem-answer" data-problem-panel="urgent" hidden>
+              <p><strong>24/7 emergency.</strong> If you smell gas, leave and contact the gas utility or emergency services. For urgent AC or heating trouble, call any time.</p>
+              <p>Buenos Aires offers 24/7 emergency service at (702) 930-3907.</p>
+              <div class="problem-actions">
+                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
+                <button class="btn btn-secondary" type="button" data-chat-open>Chat</button>
+                <a class="btn btn-secondary" href="#quote">Schedule service</a>
+                <a class="problem-more" href="emergency-ac-repair/">Emergency service</a>
+              </div>
+            </div>
+      </div>
+      </div>
+    </section>
+    <div class="badge-bar badge-bar-follow" aria-label="Trust badges and reviews">
         <div class="badge-pill">
           <a class="badge-total" href="#review-total"><strong>600+</strong><span>600+ reviews</span><em>Google, Yelp, HomeAdvisor, BBB, and Facebook</em></a>
           <div class="badge-google">
@@ -83,25 +195,6 @@
           </div>
         </div>
       </div>
-      <div class="wrap hero-grid">
-        <div>
-          <p class="kicker">Las Vegas HVAC · Since 2003 · Bilingual team</p>
-          <h1>AC repair and heating for Las Vegas homes and businesses</h1>
-          <p class="lead">Buenos Aires Cooling & Heating has served Las Vegas since 2003 with a bilingual team and 24/7 emergency AC repair. Let’s Make Something Buenos!</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
-            <a class="btn btn-light" href="#quote">Schedule service</a>
-          </div>
-          <div class="trust-row"><span class="chip">600+ reviews</span><span class="chip">4.8 stars on Google</span><span class="chip">BBB A+ accredited</span><span class="chip">English & Spanish</span></div>
-        </div>
-        <div class="hero-stage" data-hero-stage>
-          <img class="hero-fallback" src="assets/site-branded-van.jpg" alt="Buenos Aires branded service van in Las Vegas">
-          <canvas data-hero-canvas aria-hidden="true"></canvas>
-          <div class="hero-badge">24/7 emergency AC repair</div>
-          <p class="hero-hint">Move the pointer to turn the unit</p>
-        </div>
-      </div>
-    </section>
     <div class="wrap stats"><div class="stat"><b>Since 2003</b><span>Serving the community</span></div><div class="stat"><b>600+</b><span>Reviews online</span></div><div class="stat"><b>4.8 stars</b><span>Google rating</span></div><div class="stat"><b>24/7</b><span>Emergency service</span></div></div>
     <div class="wrap book-bar">
       <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
@@ -126,26 +219,10 @@
           <p class="kicker">Vendasta example</p>
           <h2>Example chat in 40 languages, with a phone receptionist sample</h2>
           <p class="lead">Vendasta documents that its AI Chat Receptionist can respond in over 40 languages. This mockup shows 40 of those languages in an example chat widget. Choose a language to read a sample conversation, and see the same language in an example greeting for an AI receptionist that answers the phone.</p>
-          <p class="fine">Example only. This demo is not connected to a Vendasta account and does not send messages or place calls.</p>
+          <p class="fine">Example only. Not connected to Vendasta. Nothing is sent.</p>
           <div class="actions"><button class="btn btn-primary" type="button" data-chat-open>Open the chat example</button></div>
         </div>
         <div class="lang-cloud" data-lang-cloud aria-hidden="true"></div>
-      </div>
-    </section>
-    <section class="section cool-section" id="comfort">
-      <div class="wrap cool-demo">
-        <div>
-          <p class="kicker">Cooling visual</p>
-          <h2>See the airflow shift from warm to cool</h2>
-          <p class="lead">Drag the control to speed up the fan and change the airflow from warm desert air to cool blue air.</p>
-        </div>
-        <div class="cool-panel">
-          <p class="cool-readout" data-cool-readout>Warm air</p>
-          <label class="cool-label" for="cool-range">Cooling visual</label>
-          <input id="cool-range" data-cool-range type="range" min="0" max="100" value="58">
-          <div class="cool-scale"><span>Warm air</span><span>Cool air</span></div>
-          <p class="fine">Visual demo only. It does not measure temperature or system performance.</p>
-        </div>
       </div>
     </section>
     <section class="section" id="services">
@@ -430,7 +507,7 @@
       <header class="chat-head">
         <div>
           <strong>Vendasta chat example</strong>
-          <p>Example only. This demo is not connected to a Vendasta account and does not send messages or place calls.</p>
+          <p>Example only. Not connected to Vendasta. Nothing is sent.</p>
         </div>
         <button class="chat-close" type="button" data-chat-close aria-label="Close chat example">×</button>
       </header>
@@ -455,6 +532,7 @@
   <script src="js/weather.js" defer></script>
   <script src="js/three.min.js" defer></script>
   <script src="js/hero3d.js" defer></script>
+  <script src="js/hero-ui.js" defer></script>
   <script src="js/service-map.js" defer></script>
   <script src="js/tips.js" defer></script>
 </body>

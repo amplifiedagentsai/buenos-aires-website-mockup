@@ -119,5 +119,30 @@
     input.value = "";
   });
 
+  var preview = document.querySelector("[data-hero-chat]");
+  if (preview) {
+    var line = preview.querySelector("[data-hero-chat-line]");
+    function paintPreview() {
+      var lang = current();
+      if (line) {
+        line.textContent = lang.bot;
+        line.lang = lang.id;
+        line.dir = lang.dir;
+      }
+      preview.querySelectorAll("[data-hero-lang]").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-hero-lang") === lang.id ? "true" : "false");
+      });
+    }
+    preview.querySelectorAll("[data-hero-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        select.value = btn.getAttribute("data-hero-lang");
+        render();
+        paintPreview();
+      });
+    });
+    select.addEventListener("change", paintPreview);
+    paintPreview();
+  }
+
   render();
 })();

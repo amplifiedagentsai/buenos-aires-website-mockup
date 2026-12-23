@@ -5,28 +5,37 @@
   var readout = document.querySelector("[data-cool-readout]");
   if (!stage || !canvas) return;
 
-  var spanish = document.documentElement.lang === "es";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var cool = range ? Number(range.value) / 100 : 0.58;
+  var cool = range ? Number(range.value) / 100 : 0.72;
+  var hero = document.querySelector(".hero");
 
-  function labelFor(value) {
-    if (value < 0.34) return spanish ? "Aire cálido" : "Warm air";
-    if (value < 0.67) return spanish ? "Aire templado" : "Mild air";
-    return spanish ? "Aire fresco" : "Cool air";
+  function tempFor(value) {
+    return Math.round(112 - value * 42);
   }
 
   function syncReadout() {
-    if (readout) readout.textContent = labelFor(cool);
+    if (readout) readout.textContent = tempFor(cool) + "°F";
     stage.style.setProperty("--cool", String(cool));
+    if (hero) hero.style.setProperty("--cool", String(cool));
   }
   syncReadout();
 
+  function setCool(value) {
+    cool = Math.max(0, Math.min(1, value));
+    if (range) range.value = String(Math.round(cool * 100));
+    syncReadout();
+  }
+
   if (range) {
     range.addEventListener("input", function () {
-      cool = Number(range.value) / 100;
-      syncReadout();
+      setCool(Number(range.value) / 100);
     });
   }
+  document.querySelectorAll("[data-cool-set]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setCool(Number(btn.getAttribute("data-cool-set")) / 100);
+    });
+  });
 
   function fail() {
     stage.classList.add("no-webgl");
@@ -52,9 +61,8 @@
   stage.classList.add("webgl");
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 40);
-  camera.position.set(0.15, 1.05, 3.7);
-
   var mobile = window.innerWidth < 760;
+  camera.position.set(0.02, 1.15, mobile ? 5.35 : 4.85);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.6));
 
   scene.add(new THREE.HemisphereLight(0xd7efff, 0x000614, 1.15));
@@ -192,7 +200,7 @@
     target.y += ((-pointer.y * 0.28 + 0.08 + scroll * 0.25) - target.y) * 0.08;
     unit.rotation.y = target.x;
     unit.rotation.x = target.y * 0.35;
-    unit.position.y = Math.sin(clock.elapsedTime * 1.1) * (reduce ? 0 : 0.04);
+    unit.position.y = (mobile ? 0.42 : 0.48) + Math.sin(clock.elapsedTime * 1.1) * (reduce ? 0 : 0.04);
 
     var speed = reduce ? 0 : 1.2 + cool * 7;
     fan.rotation.y += speed * dt;
