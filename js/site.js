@@ -78,13 +78,15 @@
     var error = form.querySelector("[data-form-error]");
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      var required = ["firstName", "lastName", "phone", "email", "service"];
+      var required = Array.prototype.map.call(form.querySelectorAll("[required]"), function (field) {
+        return field.name;
+      });
       var missing = required.some(function (name) {
         var field = form.elements[name];
         return !field || !String(field.value || "").trim();
       });
       var email = form.elements.email;
-      var emailOk = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email.value || "").trim());
+      var emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email.value || "").trim());
       if (missing || !emailOk) {
         if (error) {
           error.hidden = false;
@@ -177,9 +179,7 @@
         root.classList.remove("mobile-bar-on");
         return;
       }
-      var actions = hero.querySelector(".actions");
-      var marker = actions || hero;
-      root.classList.toggle("mobile-bar-on", marker.getBoundingClientRect().bottom <= 0);
+      root.classList.toggle("mobile-bar-on", hero.getBoundingClientRect().bottom <= 8);
     }
     syncMobileBar();
     window.addEventListener("scroll", syncMobileBar, { passive: true });
