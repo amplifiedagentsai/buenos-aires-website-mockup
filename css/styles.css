@@ -2902,3 +2902,85 @@ body.appt-open { overflow: hidden; }
   .site-header.nav-open .nav-theme { display: inline-flex; }
 }
 
+.desk-only { display: inline; }
+.mob-only { display: none; }
+
+/* Mobile homepage hero: conversion-first, with the sticky bar held until the hero scrolls away. */
+@media (max-width: 767px) {
+  .desk-only { display: none; }
+  .mob-only { display: inline; }
+  html[data-home="true"] .hero {
+    padding: 22px 0 28px;
+  }
+  html[data-home="true"] .hero-clean {
+    gap: 14px;
+    padding: 8px 24px 12px;
+  }
+  html[data-home="true"] .hero-copy .kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+  }
+  html[data-home="true"] .hero h1,
+  html[data-home="true"][lang="es"] .hero h1 {
+    font-size: 1.85rem;
+    line-height: 1.15;
+    max-width: none;
+  }
+  html[data-home="true"] .hero .lead-short {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    max-width: none;
+  }
+  html[data-home="true"] .hero .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 6px;
+    width: 100%;
+  }
+  html[data-home="true"] .hero .actions .btn {
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 18px;
+    font-size: 1.05rem;
+  }
+  html[data-home="true"] .hero a.btn-secondary,
+  html[data-home="true"] .hero a.btn-secondary:hover,
+  html[data-home="true"] .hero a.btn-secondary:focus-visible,
+  html[data-home="true"][data-theme="dark"] .hero a.btn-secondary,
+  html[data-home="true"][data-theme="dark"] .hero a.btn-secondary:hover {
+    background: #fff;
+    color: #0a1d4e;
+    border: 1.5px solid #fff;
+  }
+  html[data-home="true"] .hero-stats,
+  html[data-home="true"] .hero-center,
+  html[data-home="true"] .hero-problems {
+    display: none;
+  }
+  html[data-home="true"] .mobile-call {
+    transform: translateY(110%);
+    pointer-events: none;
+    transition: transform 0.22s ease;
+  }
+  html[data-home="true"].mobile-bar-on .mobile-call {
+    transform: none;
+    pointer-events: auto;
+  }
+  html[data-home="true"] body {
+    padding-bottom: 0;
+  }
+  html[data-home="true"].mobile-bar-on body {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  html[data-home="true"] .chat-launch {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  html[data-home="true"].mobile-bar-on .chat-launch {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  html[data-home="true"] .mobile-call { transition: none; }
+}
+

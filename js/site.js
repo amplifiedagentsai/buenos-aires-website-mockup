@@ -168,6 +168,25 @@
   }
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (root.getAttribute("data-home") === "true") {
+    var hero = document.querySelector(".hero");
+    var mobileBar = document.querySelector(".mobile-call");
+    var mobileMq = window.matchMedia("(max-width: 767px)");
+    function syncMobileBar() {
+      if (!hero || !mobileBar || !mobileMq.matches) {
+        root.classList.remove("mobile-bar-on");
+        return;
+      }
+      var actions = hero.querySelector(".actions");
+      var marker = actions || hero;
+      root.classList.toggle("mobile-bar-on", marker.getBoundingClientRect().bottom <= 0);
+    }
+    syncMobileBar();
+    window.addEventListener("scroll", syncMobileBar, { passive: true });
+    window.addEventListener("resize", syncMobileBar);
+    if (mobileMq.addEventListener) mobileMq.addEventListener("change", syncMobileBar);
+    else if (mobileMq.addListener) mobileMq.addListener(syncMobileBar);
+  }
   if (root.getAttribute("data-home") === "true" && !reduceMotion) {
     document.body.classList.add("motion-on");
     var reveals = document.querySelectorAll("main .section, main .cool-section");
