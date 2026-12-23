@@ -126,6 +126,13 @@
       setAppointment(true, btn.getAttribute("data-city-name") || "");
     });
   });
+  document.querySelectorAll('a[href="#quote"]').forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (!apptModal) return;
+      event.preventDefault();
+      setAppointment(true, "");
+    });
+  });
   if (apptModal) {
     apptModal.addEventListener("click", function (event) {
       if (event.target === apptModal || event.target.closest("[data-appt-close]")) setAppointment(false);

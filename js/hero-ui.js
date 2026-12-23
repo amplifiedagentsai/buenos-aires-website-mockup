@@ -22,32 +22,109 @@
     });
   }
 
-  var range = document.querySelector("[data-cool-range]");
-  var readout = document.querySelector("[data-cool-readout]");
-  var hero = document.querySelector(".hero");
-  function setCool(value) {
-    var cool = Math.max(0, Math.min(1, value));
-    if (range) range.value = String(Math.round(cool * 100));
-    if (readout) readout.textContent = Math.round(112 - cool * 42) + "°F";
-    if (hero) hero.style.setProperty("--cool", String(cool));
+  var stage = document.querySelector("[data-mascot-stage]");
+  var tilt = document.querySelector("[data-mascot-tilt]");
+  var canvas = document.querySelector("[data-mascot-breeze]");
+  var mascot = document.querySelector("[data-hero-mascot]");
+  if (!stage || !tilt || !mascot) return;
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canTilt = window.matchMedia("(hover: hover) and (min-width: 981px)").matches;
+  var pulseTimer = 0;
+
+  function pulse() {
+    stage.classList.remove("is-pulse");
+    void stage.offsetWidth;
+    stage.classList.add("is-pulse");
+    window.clearTimeout(pulseTimer);
+    pulseTimer = window.setTimeout(function () {
+      stage.classList.remove("is-pulse");
+    }, 780);
   }
-  if (range) {
-    setCool(Number(range.value) / 100);
-    range.addEventListener("input", function () {
-      setCool(Number(range.value) / 100);
-    });
-  }
-  document.querySelectorAll("[data-cool-set]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      setCool(Number(btn.getAttribute("data-cool-set")) / 100);
-    });
+
+  mascot.addEventListener("click", function () {
+    pulse();
+    document.dispatchEvent(new CustomEvent("ba-appointment"));
   });
 
-  var mascot = document.querySelector("[data-hero-mascot]");
-  if (!mascot) return;
-  mascot.addEventListener("click", function () {
-    mascot.classList.remove("is-tap");
-    void mascot.offsetWidth;
-    mascot.classList.add("is-tap");
+  if (!reduce && canTilt) {
+    stage.addEventListener("pointermove", function (event) {
+      var rect = stage.getBoundingClientRect();
+      var x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      var y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+      tilt.style.transform = "rotateX(" + (-y * 8).toFixed(2) + "deg) rotateY(" + (x * 11).toFixed(2) + "deg)";
+    });
+    stage.addEventListener("pointerleave", function () {
+      tilt.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+  }
+
+  if (!canvas || reduce) return;
+
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var particles = [];
+  var running = true;
+  var width = 0;
+  var height = 0;
+
+  function resize() {
+    var rect = stage.getBoundingClientRect();
+    var ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.max(1, Math.round(rect.width));
+    height = Math.max(1, Math.round(rect.height));
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function spawn(count) {
+    particles = [];
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.8 + Math.random() * 1.8,
+        vx: -0.00035 - Math.random() * 0.00055,
+        vy: -0.00018 - Math.random() * 0.00042,
+        a: 0.18 + Math.random() * 0.42,
+        gold: Math.random() > 0.78
+      });
+    }
+  }
+
+  resize();
+  spawn(window.innerWidth < 760 ? 18 : 28);
+  window.addEventListener("resize", resize);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      running = entries[0].isIntersecting && !document.hidden;
+    }, { threshold: 0.05 }).observe(stage);
+  }
+  document.addEventListener("visibilitychange", function () {
+    running = !document.hidden;
   });
+
+  function frame() {
+    requestAnimationFrame(frame);
+    if (!running) return;
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(function (p) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < -0.05) p.x = 1.05;
+      if (p.y < -0.05) p.y = 1.05;
+      ctx.beginPath();
+      ctx.fillStyle = p.gold
+        ? "rgba(255, 185, 0, " + p.a + ")"
+        : "rgba(84, 182, 255, " + p.a + ")";
+      ctx.arc(p.x * width, p.y * height, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+  frame();
 })();
