@@ -43,35 +43,19 @@
   ];
 
   var root = document.querySelector("[data-chat-demo]");
-  if (!root || LANGS.length !== 40) return;
+  if (!root) return;
 
   var panel = root.querySelector("[data-chat-panel]");
-  var select = root.querySelector("[data-chat-lang]");
   var log = root.querySelector("[data-chat-log]");
-  var phone = root.querySelector("[data-chat-phone]");
   var form = root.querySelector("[data-chat-form]");
   var input = root.querySelector("[data-chat-input]");
   var launch = root.querySelector(".chat-launch");
-  var cloud = document.querySelector("[data-lang-cloud]");
   var pageLang = document.documentElement.lang === "es" ? "es" : "en";
   var avatar = root.getAttribute("data-chat-avatar") || "";
-  var botName = pageLang === "es" ? "Recepcionista" : "Receptionist";
-
-  LANGS.forEach(function (lang) {
-    var option = document.createElement("option");
-    option.value = lang.id;
-    option.textContent = lang.name;
-    select.appendChild(option);
-    if (cloud) {
-      var chip = document.createElement("span");
-      chip.textContent = lang.name;
-      cloud.appendChild(chip);
-    }
-  });
-  select.value = pageLang;
+  var botName = pageLang === "es" ? "Buenos Aires" : "Buenos Aires";
 
   function current() {
-    return LANGS.filter(function (lang) { return lang.id === select.value; })[0] || LANGS[0];
+    return LANGS.filter(function (lang) { return lang.id === pageLang; })[0] || LANGS[0];
   }
 
   function bubble(text, who, lang) {
@@ -101,13 +85,6 @@
     log.scrollTop = log.scrollHeight;
   }
 
-  function paintLangButtons() {
-    var id = current().id;
-    root.querySelectorAll("[data-chat-lang-btn]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-chat-lang-btn") === id ? "true" : "false");
-    });
-  }
-
   function render() {
     var lang = current();
     log.innerHTML = "";
@@ -117,13 +94,6 @@
     stamp.textContent = new Date().toLocaleDateString(pageLang === "es" ? "es-US" : "en-US", { month: "short", day: "numeric", year: "numeric" });
     log.appendChild(stamp);
     bubble(lang.phone, "bot", lang);
-    bubble(lang.visitor, "visitor", lang);
-    bubble(lang.bot, "bot", lang);
-    if (phone && !phone.getAttribute("data-locked")) {
-      phone.lang = lang.id;
-      phone.dir = lang.dir;
-    }
-    paintLangButtons();
   }
 
   function setOpen(open) {
@@ -135,27 +105,12 @@
     if (open && input) input.focus();
   }
 
-  function choose(id) {
-    select.value = id;
-    render();
-    paintPreview();
-  }
-
   document.querySelectorAll("[data-chat-open]").forEach(function (btn) {
     btn.addEventListener("click", function () { setOpen(panel.hidden); });
   });
   root.querySelector("[data-chat-close]").addEventListener("click", function () {
     setOpen(false);
     if (launch) launch.focus();
-  });
-  select.addEventListener("change", function () {
-    render();
-    paintPreview();
-  });
-  root.querySelectorAll("[data-chat-lang-btn]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      choose(btn.getAttribute("data-chat-lang-btn"));
-    });
   });
   root.querySelectorAll("[data-chat-quick]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -174,28 +129,5 @@
     input.value = "";
   });
 
-  var preview = document.querySelector("[data-hero-chat]");
-  function paintPreview() {
-    if (!preview) return;
-    var lang = current();
-    var line = preview.querySelector("[data-hero-chat-line]");
-    if (line) {
-      line.textContent = lang.bot;
-      line.lang = lang.id;
-      line.dir = lang.dir;
-    }
-    preview.querySelectorAll("[data-hero-lang]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-hero-lang") === lang.id ? "true" : "false");
-    });
-  }
-  if (preview) {
-    preview.querySelectorAll("[data-hero-lang]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        choose(btn.getAttribute("data-hero-lang"));
-      });
-    });
-  }
-
   render();
-  paintPreview();
 })();

@@ -147,28 +147,6 @@
           </div>
         </div>
       </div>
-    <section class="section chat-intro" id="chat-example" data-hero-chat>
-      <div class="wrap chat-intro-grid">
-        <div>
-          <p class="kicker">Vendasta example</p>
-          <h2>Example chat in 40 languages, with a phone receptionist sample</h2>
-          <p class="lead">Vendasta documents that its AI Chat Receptionist can respond in over 40 languages. This mockup shows 40 of those languages in an example chat widget. Choose a language to read a sample conversation, and see the same language in an example greeting for an AI receptionist that answers the phone.</p>
-          <div class="hero-chat-langs" role="group" aria-label="Language">
-            <button type="button" data-hero-lang="en" aria-pressed="false">EN</button>
-            <button type="button" data-hero-lang="es" aria-pressed="false">ES</button>
-            <button type="button" data-hero-lang="fr" aria-pressed="false">FR</button>
-            <button type="button" data-hero-lang="ja" aria-pressed="false">日本語</button>
-            <button type="button" data-hero-lang="zh-Hans" aria-pressed="false">中文</button>
-            <button type="button" data-hero-lang="ko" aria-pressed="false">한국어</button>
-          </div>
-          <p class="hero-chat-line" data-hero-chat-line></p>
-          <p class="hero-chat-phone">The AI phone receptionist can answer in those languages too.</p>
-          <p class="fine">Example only. Not connected to Vendasta. Nothing is sent.</p>
-          <div class="actions"><button class="btn btn-primary" type="button" data-chat-open>Open the chat example</button></div>
-        </div>
-        <div class="lang-cloud" data-lang-cloud aria-hidden="true"></div>
-      </div>
-    </section>
     <div class="wrap stats"><div class="stat"><b>Since 2003</b><span>Serving the community</span></div><div class="stat"><b>600+</b><span>Reviews online</span></div><div class="stat"><b>4.8 stars</b><span>Google rating</span></div><div class="stat"><b>24/7</b><span>Emergency service</span></div></div>
     <div class="wrap book-bar">
       <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
@@ -464,27 +442,22 @@
   </div>
   
   <div class="chat-demo" data-chat-demo data-chat-avatar="assets/chat-avatar.png">
-    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel" aria-label="Open chat">
+    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">
       <img src="assets/chat-avatar.png" alt="">
-      <span class="chat-launch-dot" aria-hidden="true"></span>
-      <em>Speaks 40 languages</em>
+      <span class="chat-launch-copy">
+        <strong>Hi, I'm with Buenos Aires Cooling & Heating</strong>
+        <em><span class="chat-launch-dot" aria-hidden="true"></span>We respond immediately</em>
+      </span>
     </button>
     <section class="chat-panel" id="chat-panel" data-chat-panel hidden>
       <header class="chat-head">
         <img class="chat-avatar" src="assets/chat-avatar.png" alt="">
         <div>
-          <strong>Hi, I'm Buenos Aires AI Receptionist 👋</strong>
+          <strong>Hi, I'm with Buenos Aires Cooling & Heating</strong>
           <p><span class="chat-online" aria-hidden="true"></span>We respond immediately</p>
         </div>
         <button class="chat-close" type="button" data-chat-close aria-label="Close chat">×</button>
       </header>
-      <div class="chat-langbar">
-        <div class="chat-lang-chips" role="group" aria-label="Language"><button type="button" data-chat-lang-btn="en" aria-pressed="false">EN</button><button type="button" data-chat-lang-btn="es" aria-pressed="false">ES</button><button type="button" data-chat-lang-btn="fr" aria-pressed="false">FR</button><button type="button" data-chat-lang-btn="ja" aria-pressed="false">日本語</button><button type="button" data-chat-lang-btn="zh-Hans" aria-pressed="false">中文</button><button type="button" data-chat-lang-btn="ko" aria-pressed="false">한국어</button></div>
-        <label class="chat-lang">Language
-          <select data-chat-lang></select>
-        </label>
-        <p class="chat-phone" data-chat-phone>The AI phone receptionist speaks 40 languages too.</p>
-      </div>
       <div class="chat-log" data-chat-log aria-live="polite"></div>
       <div class="chat-quick" data-chat-quick-row><button type="button" data-chat-quick="AC is not cooling">AC is not cooling</button><button type="button" data-chat-quick="Schedule a visit">Schedule a visit</button><button type="button" data-chat-quick="Emergency service">Emergency service</button></div>
       <form class="chat-form" data-chat-form>
