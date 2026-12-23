@@ -189,20 +189,22 @@
   }
   if (root.getAttribute("data-home") === "true" && !reduceMotion) {
     document.body.classList.add("motion-on");
-    var reveals = document.querySelectorAll("main .section, main .cool-section");
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
+    if (!document.querySelector("[data-why-vegas]")) {
+      var reveals = document.querySelectorAll("main .section, main .cool-section");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16 });
+        reveals.forEach(function (node) {
+          node.classList.add("reveal");
+          io.observe(node);
         });
-      }, { threshold: 0.16 });
-      reveals.forEach(function (node) {
-        node.classList.add("reveal");
-        io.observe(node);
-      });
+      }
     }
 
     if (window.matchMedia("(pointer: fine)").matches) {
@@ -211,7 +213,7 @@
           var rect = card.getBoundingClientRect();
           var x = (event.clientX - rect.left) / rect.width;
           var y = (event.clientY - rect.top) / rect.height;
-          card.style.transform = "rotateX(" + ((0.5 - y) * 10).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 12).toFixed(2) + "deg) translateY(-4px)";
+          card.style.transform = "perspective(900px) rotateX(" + ((0.5 - y) * 8).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 10).toFixed(2) + "deg) translateY(-4px)";
         });
         card.addEventListener("pointerleave", function () {
           card.style.transform = "";

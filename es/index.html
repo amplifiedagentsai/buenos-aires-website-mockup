@@ -36,6 +36,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
   <div class="mock-bar">Maqueta conceptual · no es el sitio en vivo</div>
   <header class="site-header">
     <div class="header-inner">
@@ -91,7 +92,7 @@
           </div>
         </div>
         
-        <aside class="hero-lead" id="hero-lead">
+        <aside class="hero-lead" id="hero-lead" data-tilt>
           <span class="hero-lead-accent" aria-hidden="true"></span>
           <h2>Solicitar Servicio Rápido</h2>
           <p class="hero-lead-sub">Servicio el mismo día · Respondemos en minutos</p>
@@ -119,19 +120,75 @@
       </div>
     </section>
     
+    <section class="why-vegas" id="why-vegas" data-why-vegas>
+      <div class="why-track" data-why-track>
+        <div class="why-stage" data-why-stage>
+          <div class="wrap why-layout">
+            <div class="why-rail">
+              <p class="kicker">POR QUÉ LAS VEGAS NOS ELIGE</p>
+              <h2>Por qué Las Vegas elige a Buenos Aires</h2>
+              <p class="why-lead">Desplácese por las camionetas, el equipo y la promesa de confort que mantienen los hogares del valle.</p>
+              <div class="why-meter" aria-hidden="true"><span data-why-bar></span></div>
+              <div class="why-chapters"><button class="why-chapter is-on" type="button" data-why-chapter="0">
+              <span>01</span>
+              <strong>Despacho rápido en el valle</strong>
+              <em>Camionetas de la marca, ayuda el mismo día y cobertura en Las Vegas.</em>
+            </button><button class="why-chapter" type="button" data-why-chapter="1">
+              <span>02</span>
+              <strong>El equipo de la camioneta</strong>
+              <em>Empresa familiar desde 2003, con técnicos bilingües certificados por NATE.</em>
+            </button><button class="why-chapter" type="button" data-why-chapter="2">
+              <span>03</span>
+              <strong>Confort, precios y Pedro</strong>
+              <em>Números claros, inglés y español, y Pedro listo para ayudar.</em>
+            </button></div>
+            </div>
+            <div class="why-visual">
+              <div class="why-frame" data-why-frame>
+                <article class="why-beat is-live" data-why-beat="0">
+                  <img src="../assets/site-branded-van.jpg" alt="Camioneta de servicio de Buenos Aires Cooling and Heating" width="1537" height="1200">
+                  <div class="why-pills"><span class="why-pill why-pill-0" data-why-pill="0">Despacho rápido 24/7</span><span class="why-pill why-pill-1" data-why-pill="0">Servicio en todo el valle de Las Vegas</span><span class="why-pill why-pill-2" data-why-pill="0">Aire de emergencia el mismo día</span></div>
+                </article>
+                <article class="why-beat" data-why-beat="1">
+                  <img src="../assets/site-technicians-van.jpg" alt="Técnicos uniformados de Buenos Aires junto a la camioneta abierta" width="765" height="1020">
+                  <div class="why-pills"><span class="why-pill why-pill-0" data-why-pill="1">Empresa familiar desde 2003</span><span class="why-pill why-pill-1" data-why-pill="1">Técnicos bilingües certificados NATE</span><span class="why-pill why-pill-2" data-why-pill="1">Más de 600 reseñas 5★ · BBB A+</span></div>
+                </article>
+                <article class="why-beat why-beat-card" data-why-beat="2">
+                  <div class="why-comfort">
+                    <img src="../assets/mascot-hq.png" alt="Mascota de Buenos Aires" width="512" height="512">
+                    <div>
+                      <p class="kicker">POR QUÉ LAS VEGAS NOS ELIGE</p>
+                      <h3>Confort, con cita en minutos</h3>
+                      <p>Precios claros, ayuda bilingüe y Pedro en espera para el siguiente paso.</p>
+                      <ul><li>Citas al instante</li><li>Precios claros</li><li>Pregúntele a Pedro</li></ul>
+                      <div class="why-cta">
+                        <a class="btn btn-primary" href="tel:+17029303907">Llamar (702) 930-3907</a>
+                        <a class="btn btn-light" href="#quote">Agendar ahora</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="why-pills"><span class="why-pill why-pill-0" data-why-pill="2">Precios claros y por adelantado</span><span class="why-pill why-pill-1" data-why-pill="2">Inglés y español · 24/7</span><span class="why-pill why-pill-2" data-why-pill="2">Pregúntele a Pedro cuando quiera</span></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
     <section class="who-we-are" id="about">
       <div class="wrap who-grid">
-        <div class="who-copy">
+        <div class="who-copy" data-pop>
           <h2>SERVICIOS DE HVAC EN LAS VEGAS</h2>
           <p class="who-sub">SIRVIENDO AL CONDADO DE CLARK Y EL VALLE DE LAS VEGAS DESDE 2003</p>
           <p>Buenos Aires Cooling & Heating es una compañía de HVAC familiar y con licencia que mantiene cómodos los hogares y negocios de Las Vegas desde 2003. Nuestros técnicos bilingües certificados por NATE atienden reparación de aire, calefacción, reemplazos y calidad del aire interior con opciones claras y recomendaciones honestas.</p>
           <p>Los vecinos nos llaman por el servicio acreditado A+ de BBB, más de 600 reseñas de cinco estrellas y apoyo de emergencia 24/7. Hay financiamiento para trabajos que califican, y cada visita se mantiene amable, local y sin rodeos.</p>
           <a class="who-cta" href="tel:+17029303907">Llame al (702) 930-3907 para programar su próximo servicio de HVAC en Las Vegas. Se habla español.</a>
         </div>
-        <div class="who-visual">
-          <span class="who-orb who-orb-lg" aria-hidden="true"></span>
-          <span class="who-orb who-orb-sm" aria-hidden="true"></span>
-          <div class="who-circle">
+        <div class="who-visual" data-who-visual>
+          <span class="who-orb who-orb-lg" aria-hidden="true" data-who-orb="lg"></span>
+          <span class="who-orb who-orb-sm" aria-hidden="true" data-who-orb="sm"></span>
+          <div class="who-circle" data-who-circle>
             <img src="../assets/who-we-are-tech.jpg" alt="Técnicos de Buenos Aires revisando manómetros junto a la camioneta abierta" width="960" height="960">
           </div>
         </div>
@@ -140,8 +197,8 @@
     
     <section class="section showcase-wrap" id="services">
       <div class="wrap">
-        <div class="showcase" data-showcase>
-          <div class="showcase-head">
+        <div class="showcase" data-showcase data-pop data-tilt>
+          <div class="showcase-head" data-pop>
             <div>
               <p class="show-kicker">01 / LO QUE REPARAMOS</p>
               <h2>Enfriamiento y calefacción en Las Vegas, <em>sin adivinanzas.</em></h2>
@@ -214,12 +271,12 @@
     
     <section class="section coverage" id="areas">
       <div class="wrap">
-        <div class="coverage-head">
+        <div class="coverage-head" data-pop>
           <p class="kicker">COBERTURA LOCAL</p>
           <h2>Servicio en hogares de todo el <em>valle de Las Vegas.</em></h2>
         </div>
         <div class="coverage-grid">
-          <article class="cover-card" data-coverage-map data-lang="es" data-mascot="../assets/mascot-hq.png">
+          <article class="cover-card" data-coverage-map data-lang="es" data-mascot="../assets/mascot-hq.png" data-pop>
             <div class="cover-card-top">
               <div>
                 <p class="cover-kicker">COBERTURA DE SERVICIO</p>
@@ -241,7 +298,7 @@
               </div>
             </div>
           </article>
-          <aside class="wx-card" aria-label="Clima en Las Vegas" data-lat="36.1881" data-lon="-115.2116" data-lang="es" data-unavailable="El pronóstico no está disponible ahora">
+          <aside class="wx-card" aria-label="Clima en Las Vegas" data-lat="36.1881" data-lon="-115.2116" data-lang="es" data-unavailable="El pronóstico no está disponible ahora" data-pop data-pop-delay="90" data-tilt>
             <p class="wx-card-kicker">VIGILANCIA DE AIRE EN VIVO · NWS</p>
             <div class="wx-card-city">
               <strong>Las Vegas, NV</strong>
@@ -268,14 +325,32 @@
     </section>
     <section class="section reviews-trust" id="reviews">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-pop>
           <p class="kicker">Reseñas</p>
           <h2>Con la confianza de más de 600 hogares en Las Vegas</h2>
           <p class="lead">Los hogares de Las Vegas confían en Buenos Aires para reparación, instalación y calefacción.</p>
         </div>
-        <div class="trust-panel">
+        <div class="trust-counts" data-pop data-pop-delay="90">
+          <div data-tilt>
+            <b data-count="2003">2003</b>
+            <span>Sirviendo a Las Vegas desde</span>
+          </div>
+          <div data-tilt>
+            <b data-count="600" data-suffix="+">600+</b>
+            <span>Reseñas de cinco estrellas</span>
+          </div>
+          <div data-tilt>
+            <b data-count="4.8" data-decimals="1" data-suffix="★">4.8★</b>
+            <span>Calificación en Google</span>
+          </div>
+          <div data-tilt>
+            <b data-count="24" data-suffix="/7">24/7</b>
+            <span>Servicio de emergencia</span>
+          </div>
+        </div>
+        <div class="trust-panel" data-pop data-pop-delay="180" data-tilt>
           <div class="trust-score">
-            <strong>600+</strong>
+            <strong data-count="600" data-suffix="+">600+</strong>
             <span>Reseñas verificadas</span>
             <em>Google, Yelp, HomeAdvisor, BBB y Facebook</em>
           </div>
@@ -293,9 +368,9 @@
           </div>
           <div class="trust-pills"><a class="trust-pill" href="https://www.google.com/maps/search/?api=1&query=Buenos+Aires+Air+Conditioning+and+Heating+Las+Vegas">Google · 4.8★ (542)</a><a class="trust-pill" href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2">Yelp · 4.3★ (67)</a><a class="trust-pill" href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html">HomeAdvisor · 4.9★ (6)</a><a class="trust-pill" href="https://www.facebook.com/BuenosAiresAC/reviews">Facebook · 82% (7)</a><a class="trust-pill" href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092">BBB · A+ (2)</a></div>
         </div>
-        <div class="reviews"><article class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote lang="en">Excellent experience and like the job</blockquote><cite>Esteban F.</cite></article>
-<article class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote lang="en">The technicians were very friendly and did a great job. I definitely recommend this company.</blockquote><cite>Carla H.</cite></article>
-<article class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote lang="en">These people really know what they do.. fair pricing, good service and reliability.</blockquote><cite>Goose A.</cite></article></div>
+        <div class="reviews"><article class="review" data-tilt data-pop><div class="stars" aria-hidden="true">★★★★★</div><blockquote lang="en">Excellent experience and like the job</blockquote><cite>Esteban F.</cite></article>
+<article class="review" data-tilt data-pop><div class="stars" aria-hidden="true">★★★★★</div><blockquote lang="en">The technicians were very friendly and did a great job. I definitely recommend this company.</blockquote><cite>Carla H.</cite></article>
+<article class="review" data-tilt data-pop><div class="stars" aria-hidden="true">★★★★★</div><blockquote lang="en">These people really know what they do.. fair pricing, good service and reliability.</blockquote><cite>Goose A.</cite></article></div>
         <div class="home-cta">
       <a class="btn btn-primary" href="tel:+17029303907">Llamar (702) 930-3907</a>
       <a class="btn btn-secondary" href="#quote">Solicitar una cita</a>
@@ -304,7 +379,7 @@
     </section>
     <section class="section alt" id="tips">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-pop>
           <p class="kicker">Consejos para el hogar</p>
           <h2>Consejos y preguntas comunes</h2>
           <p class="lead">Revise un problema común y luego llame o solicite una cita si la casa sigue incómoda.</p>
@@ -370,11 +445,11 @@
       </div>
     </section>
     <section class="meet-pedro" id="meet-pedro">
-      <div class="wrap meet-pedro-inner">
-        <div class="meet-pedro-emblem">
+      <div class="wrap meet-pedro-inner" data-pop>
+        <div class="meet-pedro-emblem" data-pop data-pop-delay="90">
           <img src="../assets/mascot-hq.png" alt="Mascota de Buenos Aires">
         </div>
-        <div class="meet-pedro-copy">
+        <div class="meet-pedro-copy" data-pop data-pop-delay="180">
           <p class="kicker">Conoce a Pedro</p>
           <h2>Hola, soy Pedro — tu guía de confort en Buenos Aires.</h2>
           <p>Pregúnteme lo que necesite sobre su aire acondicionado o calefacción. Puedo explicarle opciones de reparación o reemplazo y conectarle con el equipo 24/7, en inglés o español.</p>
@@ -503,5 +578,6 @@
   <script src="../js/service-map.js" defer></script>
   <script src="../js/showcase.js" defer></script>
   <script src="../js/tips.js" defer></script>
+  <script src="../js/scroll-choreography.js" defer></script>
 </body>
 </html>
