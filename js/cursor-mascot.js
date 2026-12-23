@@ -47,12 +47,12 @@
   function spawn(px, py) {
     if (particles.length >= 12) particles.shift();
     particles.push({
-      x: px + (Math.random() * 10 - 5),
-      y: py + (Math.random() * 10 - 5),
-      vx: Math.random() * 0.6 - 0.3,
-      vy: Math.random() * 0.4 - 0.15,
+      x: px + (Math.random() * 16 - 8),
+      y: py + (Math.random() * 16 - 8),
+      vx: Math.random() * 0.7 - 0.35,
+      vy: Math.random() * 0.5 - 0.18,
       life: 1,
-      size: 1.4 + Math.random() * 1.8,
+      size: 2.1 + Math.random() * 2.6,
       color: colors[particles.length % colors.length]
     });
   }
@@ -60,7 +60,7 @@
   function frame() {
     x += (mouseX - x) * 0.16;
     y += (mouseY - y) * 0.16;
-    mascot.style.transform = "translate3d(" + (x + 16) + "px, " + (y + 18) + "px, 0)";
+    mascot.style.transform = "translate3d(" + (x + 18) + "px, " + (y + 20) + "px, 0)";
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (!dimmed) {
       particles = particles.filter(function (p) {

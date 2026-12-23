@@ -36,4 +36,11 @@
       open(item.getAttribute("data-show-item"));
     });
   });
+
+  document.addEventListener("ba-show", function (event) {
+    if (event.detail) open(String(event.detail));
+  });
+
+  var hash = (location.hash || "").replace("#", "");
+  if (hash.indexOf("show-") === 0) open(hash.slice(5));
 })();

@@ -108,32 +108,56 @@
   });
 
   var apptModal = document.querySelector("[data-appt-modal]");
-  function setAppointment(open, city) {
+  function setAppointment(open, city, service) {
     if (!apptModal) return;
     apptModal.hidden = !open;
     document.body.classList.toggle("appt-open", open);
     if (open) {
       var cityField = apptModal.querySelector('select[name="city"]');
       if (cityField && city) cityField.value = city;
+      var serviceField = apptModal.querySelector('select[name="service"]');
+      if (serviceField && service) serviceField.value = service;
       var first = apptModal.querySelector('input[name="firstName"]');
       if (first) first.focus();
     }
   }
   document.addEventListener("ba-appointment", function (event) {
-    setAppointment(true, event.detail && event.detail.city);
+    setAppointment(true, event.detail && event.detail.city, event.detail && event.detail.service);
   });
   document.querySelectorAll("[data-appt-open]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      setAppointment(true, btn.getAttribute("data-city-name") || "");
+      setAppointment(true, btn.getAttribute("data-city-name") || "", btn.getAttribute("data-service") || "");
     });
   });
-  document.querySelectorAll('a[href="#quote"]').forEach(function (link) {
+  function quoteServiceFromHash(hash) {
+    if (!hash) return "";
+    if (hash === "#quote") return "";
+    if (hash.indexOf("#quote-") === 0) return hash.slice(7);
+    return null;
+  }
+  document.querySelectorAll('a[href="#quote"], a[href^="#quote-"]').forEach(function (link) {
     link.addEventListener("click", function (event) {
       if (!apptModal) return;
       event.preventDefault();
-      setAppointment(true, "");
+      setAppointment(true, "", link.getAttribute("data-service") || quoteServiceFromHash(link.getAttribute("href")) || "");
     });
   });
+  document.querySelectorAll("a[data-show]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      var show = link.getAttribute("data-show");
+      if (!show) return;
+      var target = document.querySelector("#services");
+      if (!target) return;
+      event.preventDefault();
+      document.dispatchEvent(new CustomEvent("ba-show", { detail: show }));
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  var startHash = location.hash || "";
+  var startService = quoteServiceFromHash(startHash);
+  if (apptModal && startService !== null && startHash.indexOf("#quote") === 0) {
+    setAppointment(true, "", startService || "");
+  }
   if (apptModal) {
     apptModal.addEventListener("click", function (event) {
       if (event.target === apptModal || event.target.closest("[data-appt-close]")) setAppointment(false);
@@ -143,7 +167,20 @@
     });
   }
 
+  var heroVideo = document.querySelector(".hero-video");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+    heroVideo.setAttribute("playsinline", "");
+    if (reduceMotion) {
+      heroVideo.pause();
+      heroVideo.removeAttribute("autoplay");
+    } else {
+      var playAttempt = heroVideo.play();
+      if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
+    }
+  }
   if (root.getAttribute("data-home") === "true" && !reduceMotion) {
     document.body.classList.add("motion-on");
     var reveals = document.querySelectorAll("main .section, main .cool-section");
