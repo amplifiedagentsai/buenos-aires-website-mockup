@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Heating and furnace service">
+  <rect width="640" height="420" fill="#f3e2cc"/>
+  <rect y="300" width="640" height="120" fill="#e2c7a4"/>
+  <rect x="150" y="48" width="220" height="270" rx="16" fill="#f8f1e6" stroke="#7a3e12" stroke-width="6"/>
+  <rect x="178" y="78" width="164" height="70" rx="8" fill="#0b1628"/>
+  <circle cx="210" cy="113" r="10" fill="#e97000"/>
+  <circle cx="248" cy="113" r="10" fill="#ffb900"/>
+  <rect x="186" y="168" width="148" height="110" rx="8" fill="#fff7ea" stroke="#c47a2a" stroke-width="4"/>
+  <path d="M230 250c0-28 18-34 18-58 16 18 28 28 28 52a28 28 0 1 1-56 6z" fill="#e97000"/>
+  <path d="M248 248c0-14 8-18 8-30 8 10 14 16 14 28a14 14 0 1 1-28 2z" fill="#ffb900"/>
+  <rect x="400" y="120" width="150" height="180" rx="14" fill="#0b1628"/>
+  <path d="M430 250c18-40 28-40 46 0s28 40 46 0" fill="none" stroke="#54b6ff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M430 200c18-40 28-40 46 0s28 40 46 0" fill="none" stroke="#e97000" stroke-width="8" stroke-linecap="round"/>
+  <text x="36" y="392" fill="#7a3e12" font-family="Nunito Sans, sans-serif" font-size="22" font-weight="800">Heating service</text>
+</svg>

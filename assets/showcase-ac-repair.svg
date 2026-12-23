@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="AC repair and diagnostics">
+  <rect width="640" height="420" fill="#d7e7f4"/>
+  <rect y="300" width="640" height="120" fill="#c3d5e4"/>
+  <rect x="70" y="78" width="300" height="230" rx="18" fill="#f7fbff" stroke="#1d4f78" stroke-width="6"/>
+  <circle cx="220" cy="188" r="78" fill="#e8f4fc" stroke="#1574c4" stroke-width="8"/>
+  <circle cx="220" cy="188" r="18" fill="#0b3a66"/>
+  <g stroke="#1574c4" stroke-width="8" stroke-linecap="round">
+    <path d="M220 118v28M220 230v28M150 188h28M262 188h28"/>
+    <path d="M172 140l20 20M248 216l20 20M268 140l-20 20M192 216l-20 20"/>
+  </g>
+  <rect x="92" y="268" width="256" height="18" rx="6" fill="#0b3a66"/>
+  <g transform="translate(400 92)">
+    <rect width="168" height="214" rx="16" fill="#0b1628"/>
+    <circle cx="58" cy="78" r="36" fill="none" stroke="#54b6ff" stroke-width="8"/>
+    <circle cx="112" cy="78" r="36" fill="none" stroke="#e97000" stroke-width="8"/>
+    <path d="M58 114v46M112 114v46" stroke="#d7ecff" stroke-width="6"/>
+    <rect x="28" y="168" width="112" height="22" rx="11" fill="#e97000"/>
+  </g>
+  <text x="36" y="392" fill="#0b3a66" font-family="Nunito Sans, sans-serif" font-size="22" font-weight="800">AC diagnostics</text>
+</svg>

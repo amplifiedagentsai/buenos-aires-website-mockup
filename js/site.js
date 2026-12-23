@@ -63,12 +63,18 @@
       var open = header.classList.toggle("nav-open");
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    header.querySelectorAll(".nav a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        header.classList.remove("nav-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
   }
 
-  var form = document.querySelector("[data-quote-form]");
-  if (form) {
-    var success = document.querySelector("[data-success]");
-    var error = document.querySelector("[data-form-error]");
+  document.querySelectorAll("[data-quote-form]").forEach(function (form) {
+    var wrap = form.parentElement;
+    var success = wrap ? wrap.querySelector("[data-success]") : null;
+    var error = form.querySelector("[data-form-error]");
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var required = ["firstName", "lastName", "phone", "email", "service"];
@@ -91,13 +97,42 @@
       form.classList.add("hidden");
       if (success) success.classList.add("show");
     });
-    var again = document.querySelector("[data-again]");
+    var again = wrap ? wrap.querySelector("[data-again]") : null;
     if (again) {
       again.addEventListener("click", function () {
         if (success) success.classList.remove("show");
         form.classList.remove("hidden");
       });
     }
+  });
+
+  var apptModal = document.querySelector("[data-appt-modal]");
+  function setAppointment(open, city) {
+    if (!apptModal) return;
+    apptModal.hidden = !open;
+    document.body.classList.toggle("appt-open", open);
+    if (open) {
+      var cityField = apptModal.querySelector('select[name="city"]');
+      if (cityField && city) cityField.value = city;
+      var first = apptModal.querySelector('input[name="firstName"]');
+      if (first) first.focus();
+    }
+  }
+  document.addEventListener("ba-appointment", function (event) {
+    setAppointment(true, event.detail && event.detail.city);
+  });
+  document.querySelectorAll("[data-appt-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setAppointment(true, btn.getAttribute("data-city-name") || "");
+    });
+  });
+  if (apptModal) {
+    apptModal.addEventListener("click", function (event) {
+      if (event.target === apptModal || event.target.closest("[data-appt-close]")) setAppointment(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !apptModal.hidden) setAppointment(false);
+    });
   }
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

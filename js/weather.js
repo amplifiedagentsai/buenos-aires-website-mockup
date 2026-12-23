@@ -1,10 +1,13 @@
 (function () {
+  var card = document.querySelector(".wx-card");
   var band = document.querySelector(".wx");
-  if (!band) return;
+  var root = card || band;
+  if (!root) return;
 
-  var spanish = band.getAttribute("data-lang") === "es";
-  var unavailable = band.getAttribute("data-unavailable") || "Forecast unavailable right now";
+  var spanish = root.getAttribute("data-lang") === "es";
+  var unavailable = root.getAttribute("data-unavailable") || "Forecast unavailable right now";
   var loaded = false;
+  var isCard = !!card;
 
   var days = {
     Today: "Hoy", Tonight: "Esta noche", Overnight: "Esta noche",
@@ -77,14 +80,48 @@
     return "🌡️";
   }
 
-  function q(sel) { return band.querySelector(sel); }
+  function q(sel) { return root.querySelector(sel); }
+
+  function noteFor(temp) {
+    if (spanish) {
+      if (temp >= 95) return "El calor del desierto en Las Vegas sube la carga del aire acondicionado. Revise el filtro y llame si la casa no enfría.";
+      if (temp <= 45) return "Las noches frías del desierto piden calefacción estable. Si el horno no calienta, llame antes de abrir el equipo.";
+      return "Con este clima, un filtro limpio y un termostato estable ayudan. Si el aire o la calefacción fallan, llame.";
+    }
+    if (temp >= 95) return "Las Vegas desert heat puts a heavy load on the AC. Check the filter, and call if the house is not cooling.";
+    if (temp <= 45) return "Cold desert nights ask more of the heat. If the furnace is not warming the house, call before opening the equipment.";
+    return "In this weather, a clean filter and a steady thermostat help. Call if the AC or heat is not keeping up.";
+  }
+
+  function dayBoxes(periods, now) {
+    var boxes = [];
+    boxes.push({
+      name: spanish ? "HOY" : "TODAY",
+      temp: now.temperature,
+      forecast: now.shortForecast
+    });
+    var upcoming = periods.filter(function (period) { return period.isDaytime; });
+    if (now.isDaytime) upcoming = upcoming.slice(1);
+    if (upcoming[0]) boxes.push({ name: spanish ? "MAÑANA" : "TMRW", temp: upcoming[0].temperature, forecast: upcoming[0].shortForecast });
+    if (upcoming[1]) boxes.push({ name: spanish ? "DÍA 3" : "DAY 3", temp: upcoming[1].temperature, forecast: upcoming[1].shortForecast });
+    return boxes;
+  }
 
   function paint(forecast) {
     var periods = forecast && forecast.properties && forecast.properties.periods;
     if (!periods || !periods.length) throw new Error("empty");
     var now = periods[0];
     q(".wx-ico").textContent = ico(now.shortForecast);
-    q(".wx-temp").textContent = now.temperature + "°" + (now.temperatureUnit || "F");
+    q(".wx-temp").textContent = now.temperature + "°" + (isCard ? "" : (now.temperatureUnit || "F"));
+    if (isCard) {
+      q(".wx-desc").textContent = forecastText(now.shortForecast);
+      var note = q("[data-wx-note]");
+      if (note) note.textContent = noteFor(now.temperature);
+      q(".wx-days").innerHTML = dayBoxes(periods, now).map(function (box) {
+        return '<div class="wx-day"><b>' + box.name + '</b><span aria-hidden="true">' + ico(box.forecast) + '</span><em>' + box.temp + '°</em><span class="sr">' + forecastText(box.forecast) + "</span></div>";
+      }).join("");
+      return;
+    }
     q(".wx-desc").textContent = label(now.name) + ": " + forecastText(now.shortForecast);
     var upcoming = periods.filter(function (period) { return period.isDaytime; });
     if (now.isDaytime) upcoming = upcoming.slice(1);
@@ -95,10 +132,10 @@
   }
 
   function fail() {
-    q(".wx-ico").textContent = "";
-    q(".wx-temp").textContent = "";
-    q(".wx-desc").textContent = unavailable;
-    q(".wx-days").innerHTML = "";
+    if (q(".wx-ico")) q(".wx-ico").textContent = isCard ? "🌡️" : "";
+    if (q(".wx-temp")) q(".wx-temp").textContent = isCard ? "—" : "";
+    if (q(".wx-desc")) q(".wx-desc").textContent = unavailable;
+    if (q(".wx-days") && !isCard) q(".wx-days").innerHTML = "";
   }
 
   function getJson(url) {
@@ -111,13 +148,13 @@
   function load() {
     if (loaded) return;
     loaded = true;
-    var key = "bawx:" + band.dataset.lat + "," + band.dataset.lon;
+    var key = "bawx:" + root.dataset.lat + "," + root.dataset.lon;
     var cached = null;
     try { cached = JSON.parse(sessionStorage.getItem(key) || "null"); } catch (e) {}
     if (cached && Date.now() - cached.t < 1800000 && cached.f) {
       try { paint(cached.f); return; } catch (e) {}
     }
-    getJson("https://api.weather.gov/points/" + band.dataset.lat + "," + band.dataset.lon)
+    getJson("https://api.weather.gov/points/" + root.dataset.lat + "," + root.dataset.lon)
       .then(function (point) { return getJson(point.properties.forecast); })
       .then(function (forecast) {
         paint(forecast);

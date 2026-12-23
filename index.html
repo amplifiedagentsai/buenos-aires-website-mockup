@@ -2,7 +2,7 @@
 <html lang="en" data-home="true" data-page="en-home">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AC Repair & HVAC in Las Vegas | Buenos Aires Cooling & Heating</title>
   <meta name="description" content="Las Vegas AC repair, heating repair, and 24/7 emergency HVAC from a bilingual team serving Las Vegas, Henderson, North Las Vegas, and Summerlin since 2003.">
   <link rel="canonical" href="https://amplifiedagentsai.github.io/buenos-aires-website-mockup/">
@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HVACBusiness", "name": "Buenos Aires Air Conditioning & Heating, Inc.", "alternateName": "Buenos Aires Cooling & Heating", "url": "https://amplifiedagentsai.github.io/buenos-aires-website-mockup/", "telephone": "+1-702-930-3907", "email": "info@buenosairesac.com", "foundingDate": "2003", "inLanguage": "en", "address": {"@type": "PostalAddress", "streetAddress": "5200 Vegas Drive", "addressLocality": "Las Vegas", "addressRegion": "NV", "postalCode": "89108", "addressCountry": "US"}, "areaServed": ["Las Vegas", "North Las Vegas", "Henderson", "Summerlin", "Green Valley", "Paradise"]}</script>
   <script>
     (function () {
@@ -44,7 +45,7 @@
           <img class="logo-word" src="assets/logo-word.png" alt="Buenos Aires Cooling & Heating">
         </span>
       </a>
-      <nav class="nav" aria-label="Primary"><a href="services/">Services</a><a href="service-areas/">Service areas</a><a href="faq/">FAQ</a><a href="contact/">Contact</a></nav>
+      <nav class="nav" aria-label="Primary"><a href="services/">Services</a><a href="service-areas/">Service areas</a><a href="faq/">FAQ</a><a href="contact/">Contact</a><div class="nav-cta"><a class="nav-call" href="tel:+17029303907">Call (702) 930-3907</a><a class="nav-sched" href="#quote">Schedule Service</a></div></nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language">
           <a href="./" hreflang="en" lang="en" aria-current="true">EN</a>
@@ -165,18 +166,74 @@
         <div class="review-breakdown"><div class="review-platform"><b>542 reviews</b><span>Google</span><em>4.8 stars</em></div><a class="review-platform" href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2"><b>67 reviews</b><span>Yelp</span><em>4.3 stars</em></a><a class="review-platform" href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html"><b>6 reviews</b><span>HomeAdvisor</span><em>4.9 stars</em></a><a class="review-platform" href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092"><b>2 customer reviews</b><span>BBB</span><em>A+ accredited</em></a><a class="review-platform" href="https://www.facebook.com/BuenosAiresAC/reviews"><b>7 reviews</b><span>Facebook</span><em>82% recommend</em></a></div>
       </div>
     </section>
-    <section class="section" id="services">
+    
+    <section class="section showcase-wrap" id="services">
       <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">Las Vegas HVAC services</p>
-          <h2>AC, heating, and indoor air quality for Las Vegas</h2>
-          <p class="lead">Air conditioning repair, heating repair, indoor air quality, commercial HVAC, and emergency service across Las Vegas and nearby communities.</p>
+        <div class="showcase" data-showcase>
+          <div class="showcase-head">
+            <div>
+              <p class="show-kicker">01 / WHAT WE FIX</p>
+              <h2>Las Vegas cooling & heating, <em>without the guesswork.</em></h2>
+            </div>
+            <p class="show-lead">Pick a service to see what the visit covers, then request a quote. Technicians explain the next step in English or Spanish.</p>
+          </div>
+          <div class="showcase-grid">
+            <div class="show-list"><article class="show-item is-open" data-show-item="01" data-badge="01 · AC REPAIR" data-visual="assets/showcase-ac-repair.svg" data-visual-alt="AC condenser and diagnostic gauges" data-inset="assets/site-technicians-van.jpg" data-inset-alt="Buenos Aires technicians checking HVAC gauges">
+              <button class="show-toggle" type="button" data-show-toggle aria-expanded="true">
+                <span class="show-num">01</span>
+                <span>AC Repair & Diagnostics</span>
+                <span class="show-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="show-panel" data-show-panel>
+                <p>A technician checks why the system is blowing warm, short-cycling, or not starting, then explains the repair before work begins.</p>
+                <ul><li>Cooling and airflow checks</li><li>Clear next step before the repair</li><li>English or Spanish explanation</li></ul>
+                <a class="show-quote" href="#quote">Request Quote for This →</a>
+              </div>
+            </article><article class="show-item" data-show-item="02" data-badge="02 · NEW INSTALLS" data-visual="assets/showcase-install.svg" data-visual-alt="New air conditioner and heat pump" data-inset="assets/site-branded-van.jpg" data-inset-alt="Buenos Aires Cooling and Heating service van">
+              <button class="show-toggle" type="button" data-show-toggle aria-expanded="false">
+                <span class="show-num">02</span>
+                <span>New AC & Heat Pump Installs</span>
+                <span class="show-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="show-panel" data-show-panel hidden>
+                <p>When a repair is not the right fit, the team can review a new AC or heat pump install. Installations include warranty coverage. Contact the company for details.</p>
+                <ul><li>Repair or replacement options</li><li>Warranty coverage on installs</li><li>A quote before the work</li></ul>
+                <a class="show-quote" href="#quote">Request Quote for This →</a>
+              </div>
+            </article><article class="show-item" data-show-item="03" data-badge="03 · HEATING" data-visual="assets/showcase-heating.svg" data-visual-alt="Furnace and heating service" data-inset="assets/site-technicians-van.jpg" data-inset-alt="Buenos Aires HVAC technicians at a service van">
+              <button class="show-toggle" type="button" data-show-toggle aria-expanded="false">
+                <span class="show-num">03</span>
+                <span>Heating & Furnace Service</span>
+                <span class="show-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="show-panel" data-show-panel hidden>
+                <p>Heating repair, furnace repair, heater installation, and heating system replacement when Las Vegas nights turn cold.</p>
+                <ul><li>Furnace and heater checks</li><li>Repair or replacement guidance</li><li>Service for cold desert nights</li></ul>
+                <a class="show-quote" href="#quote">Request Quote for This →</a>
+              </div>
+            </article><article class="show-item" data-show-item="04" data-badge="04 · DUCTS & IAQ" data-visual="assets/showcase-iaq.svg" data-visual-alt="Ductwork and indoor air filter" data-inset="assets/site-branded-van.jpg" data-inset-alt="Buenos Aires branded service van">
+              <button class="show-toggle" type="button" data-show-toggle aria-expanded="false">
+                <span class="show-num">04</span>
+                <span>Ductwork, IAQ & Tune-Ups</span>
+                <span class="show-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="show-panel" data-show-panel hidden>
+                <p>Duct cleaning, filtration upgrades, humidity control, ventilation, and maintenance tune-ups for steadier indoor comfort.</p>
+                <ul><li>Duct and filter checks</li><li>Indoor air quality options</li><li>Maintenance tune-ups</li></ul>
+                <a class="show-quote" href="#quote">Request Quote for This →</a>
+              </div>
+            </article></div>
+            <div class="show-stage">
+              <span class="show-badge" data-show-badge>01 · AC REPAIR</span>
+              <img class="show-visual" data-show-visual src="assets/showcase-ac-repair.svg" alt="AC condenser and diagnostic gauges">
+              <img class="show-inset" data-show-inset src="assets/site-technicians-van.jpg" alt="Buenos Aires technicians checking HVAC gauges">
+            </div>
+          </div>
+          <div class="show-also">
+            <span>ALSO HANDLED</span>
+            <div><span>24/7 Emergency AC</span><span>Smart Thermostats</span><span>Mini-Splits</span><span>Indoor Air Quality</span><span>Commercial HVAC</span><span>Maintenance Plans</span><span>Bilingual Technicians</span></div>
+          </div>
         </div>
-        <div class="cards"><article class="card" data-tilt><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 7l14 10M19 7 5 17M4 12h16"/></svg></div><h3>AC repair in Las Vegas</h3><p>AC repair, installation, replacement, maintenance, and tune-ups for cooling systems of all sizes.</p><a class="more" href="ac-repair-las-vegas/">Learn more</a></article>
-<article class="card" data-tilt><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c2 3 2 5 0 8 3-1 5 1 5 4a5 5 0 1 1-10 0c0-3 2-5 5-4-2-3-2-5 0-8z"/></svg></div><h3>Heating repair in Las Vegas</h3><p>Heating repair, furnace repair, heater installation, and heating system replacement when desert nights turn cold.</p><a class="more" href="heating-repair-las-vegas/">Learn more</a></article>
-<article class="card" data-tilt><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M4 9c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></div><h3>Indoor air quality</h3><p>Duct cleaning, filtration upgrades, humidity control, and ventilation for healthier indoor comfort.</p><a class="more" href="indoor-air-quality/">Learn more</a></article>
-<article class="card" data-tilt><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V6l8-3 8 3v14"/><path d="M9 20v-6h6v6"/></svg></div><h3>Commercial HVAC</h3><p>Commercial HVAC repair, installation, maintenance, and replacement for Las Vegas properties.</p><a class="more" href="commercial-hvac/">Learn more</a></article>
-<article class="card emergency" data-tilt><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></div><h3>24/7 emergency AC repair</h3><p>Day or night, call for emergency AC repair in Las Vegas and urgent heating repair nearby.</p><a class="more" href="tel:+17029303907">Call now</a></article></div>
       </div>
     </section>
     <section class="section alt" id="why">
@@ -213,39 +270,59 @@
 <article class="review"><div class="stars" aria-hidden="true">★★★★★</div><blockquote lang="en">Very kind guys, Jostin Carbajal was the main person in charge and in 40 minutes my air conditioner was cooling again… Thank you!! Unfortunately, my air conditioner is nearing the end of its lifespan and that same day they offered to send me a quote for a new unit and my options at no cost.</blockquote><cite>Marisela R.</cite></article></div>
       </div>
     </section>
-    <section class="section alt" id="areas">
+    
+    <section class="section coverage" id="areas">
       <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">Service areas</p>
-          <h2>HVAC service in Las Vegas, Henderson, and nearby communities</h2>
-          <p class="lead">Service areas named by the company: Las Vegas, North Las Vegas, Henderson, Summerlin, Green Valley, and Paradise.</p>
+        <div class="coverage-head">
+          <p class="kicker">LOCAL COVERAGE & PROOF</p>
+          <h2>Rooted in the Las Vegas Valley, <em>backed by 600+ neighbors.</em></h2>
         </div>
-        <div class="service-map" data-service-map>
-          <div class="map-stage">
-            <svg data-map-svg viewBox="0 0 100 100" role="img" aria-label="HVAC service in Las Vegas, Henderson, and nearby communities"></svg>
-            <button class="map-mascot" type="button" data-map-mascot aria-expanded="false" aria-controls="mascot-bubble" aria-label="Ask the Buenos Aires mascot">
-              <img src="assets/mascot-hq.png" alt="">
-            </button>
-            <div class="mascot-bubble" id="mascot-bubble" data-mascot-bubble hidden>
-              <button class="mascot-close" type="button" data-mascot-close aria-label="Close mascot help">×</button>
-              <p>Need a hand? I can point you to a homeowner tip, the chat example, or booking.</p>
-              <div class="mascot-actions">
-                <a href="#tips">DIY tips</a>
-                <button type="button" data-chat-open>Chat example</button>
-                <a href="#quote">Schedule service</a>
-                <a href="tel:+17029303907">(702) 930-3907</a>
+        <div class="coverage-grid">
+          <article class="cover-card" data-coverage-map data-lang="en" data-mascot="assets/mascot-hq.png">
+            <div class="cover-card-top">
+              <div>
+                <p class="cover-kicker">SERVICE COVERAGE</p>
+                <h3>Las Vegas Valley</h3>
+              </div>
+              <button class="cover-reset" type="button" data-cover-reset>Reset Map</button>
+            </div>
+            <div class="cover-map" data-leaflet role="application" aria-label="Las Vegas Valley service area map"></div>
+            <div class="cover-pills"><button class="cover-pill is-on" type="button" data-city="lv" aria-pressed="true">Las Vegas</button><button class="cover-pill" type="button" data-city="nlv" aria-pressed="false">North Las Vegas</button><button class="cover-pill" type="button" data-city="hen" aria-pressed="false">Henderson</button><button class="cover-pill" type="button" data-city="sum" aria-pressed="false">Summerlin</button><button class="cover-pill" type="button" data-city="gv" aria-pressed="false">Green Valley</button><button class="cover-pill" type="button" data-city="par" aria-pressed="false">Paradise</button><button class="cover-pill" type="button" data-city="sv" aria-pressed="false">Spring Valley</button><button class="cover-pill" type="button" data-city="ch" aria-pressed="false">Centennial Hills</button></div>
+            <form class="cover-check" data-cover-form>
+              <input data-cover-input type="text" placeholder="Check your city or ZIP (e.g. 89108, Summerlin)..." autocomplete="off">
+              <button type="submit">Check</button>
+            </form>
+            <div class="cover-cta" data-cover-cta>
+              <p class="cover-status" data-cover-status>Yes — we serve homes in Las Vegas! Clark County, NV · 24/7 Emergency Service</p>
+              <div class="cover-cta-actions">
+                <button class="cover-appt" type="button" data-appt-open data-city-name="Las Vegas">Request an Appointment</button>
+                <a class="cover-call" href="tel:+17029303907">Call (702) 930-3907</a>
               </div>
             </div>
-            <div class="map-hq-label"><strong>Headquarters</strong><span>5200 Vegas Drive, Las Vegas, NV 89108</span></div>
-          </div>
-          <div class="map-side">
-            <p class="map-hint">Choose an area to highlight it on the map.</p>
-            <div class="map-picks" data-map-picks></div>
-            <p class="map-selected" data-map-selected></p>
-            <p class="fine">Mockup map of the service areas named by the company. The mascot marks headquarters. Tap the mascot for a quick tip, the chat example, or booking.</p>
-          </div>
+          </article>
+          <aside class="wx-card" aria-label="Las Vegas weather" data-lat="36.1881" data-lon="-115.2116" data-lang="en" data-unavailable="Forecast unavailable right now">
+            <p class="wx-card-kicker">LIVE AC WATCH · NWS</p>
+            <div class="wx-card-city">
+              <strong>Las Vegas, NV</strong>
+              <span class="wx-ico" aria-hidden="true">🌡️</span>
+            </div>
+            <div class="wx-card-now">
+              <b class="wx-temp">—</b>
+              <span class="wx-desc">Loading forecast…</span>
+            </div>
+            <div class="wx-days" aria-label="Next days">
+              <div class="wx-day"><b>TODAY</b><span aria-hidden="true">·</span><em>—</em></div>
+              <div class="wx-day"><b>TMRW</b><span aria-hidden="true">·</span><em>—</em></div>
+              <div class="wx-day"><b>DAY 3</b><span aria-hidden="true">·</span><em>—</em></div>
+            </div>
+            <div class="wx-note">
+              <span>HVAC TECH'S NOTE</span>
+              <p data-wx-note>Las Vegas desert heat puts a heavy load on the AC. Check the filter, and call if the house is not cooling.</p>
+            </div>
+            <a class="wx-call" href="tel:+17029303907">Call (702) 930-3907</a>
+            <p class="wx-src">Forecast: National Weather Service</p>
+          </aside>
         </div>
-        <div class="actions"><a class="btn btn-secondary" href="service-areas/">View service areas</a></div>
       </div>
     </section>
     <section class="section alt" id="tips">
@@ -339,6 +416,19 @@
           <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
           <label>Email<input name="email" type="email" autocomplete="email" required></label>
           <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+          <label>City
+            <select name="city">
+              <option value="">Choose a city</option>
+              <option>Las Vegas</option>
+              <option>North Las Vegas</option>
+              <option>Henderson</option>
+              <option>Summerlin</option>
+              <option>Green Valley</option>
+              <option>Paradise</option>
+              <option>Spring Valley</option>
+              <option>Centennial Hills</option>
+            </select>
+          </label>
           <label>Service needed
             <select name="service" required>
               <option value="">Choose a service</option>
@@ -395,30 +485,21 @@
     </section>
 
 
-    <section class="wx" aria-label="Las Vegas weather" data-lat="36.1887" data-lon="-115.2123" data-lang="en" data-unavailable="Forecast unavailable right now">
-      <div class="wx-in">
-        <div class="wx-now">
-          <span class="wx-k">Local weather</span>
-          <b class="wx-city">Las Vegas, NV</b>
-          <div class="wx-cur"><span class="wx-ico" aria-hidden="true"></span><span class="wx-temp"></span><span class="wx-desc">Loading forecast…</span></div>
-        </div>
-        <div class="wx-days" aria-label="Next days"></div>
-        <div class="wx-cta"><span>Weather turning and the AC or heat acting up?</span><a href="tel:+17029303907">Call (702) 930-3907</a></div>
-        <span class="wx-src">Forecast: National Weather Service</span>
-      </div>
-    </section>
+    
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <div>
+      <div class="footer-brand">
         <img class="footer-logo" src="assets/logo.png" alt="Buenos Aires Cooling & Heating">
         <p>Buenos Aires Air Conditioning & Heating, Inc. Bilingual HVAC service in Las Vegas since 2003.</p>
+        <p class="footer-license">Licensed and insured</p>
       </div>
       <div>
         <h2>Contact</h2>
         <p><a href="tel:+17029303907">(702) 930-3907</a></p>
         <p><a href="mailto:info@buenosairesac.com">info@buenosairesac.com</a></p>
-        <p>5200 Vegas Drive<br>Las Vegas, NV 89108</p>
+        <p>5200 Vegas Dr, Las Vegas, NV 89108</p>
+        <p>24/7 emergency service</p>
       </div>
       <div>
         <h2>Explore</h2>
@@ -427,22 +508,72 @@
         <p><a href="reviews/">Reviews</a></p>
         <p><a href="faq/">FAQ</a></p>
         <p><a href="contact/">Contact</a></p>
-        <p><a href="https://www.facebook.com/BuenosAiresAC/">Facebook</a></p>
-        <p><a href="https://www.facebook.com/BuenosAiresAC/reviews">Facebook reviews</a></p>
-        <p><a href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2">Yelp</a></p>
+      </div>
+      <div>
+        <h2>Trust</h2>
         <p><a href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092">BBB profile</a></p>
+        <p><a href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2">Yelp</a></p>
         <p><a href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html">HomeAdvisor</a></p>
+        <p><a href="https://www.facebook.com/BuenosAiresAC/reviews">Facebook reviews</a></p>
+        <p><a href="https://www.facebook.com/BuenosAiresAC/">Facebook</a></p>
       </div>
     </div>
     <div class="wrap legal">© 2026 Buenos Aires Air Conditioning & Heating, Inc. Concept mockup, not the live website.</div>
   </footer>
   <div class="mobile-call">
-    <a class="call" href="tel:+17029303907">(702) 930-3907</a>
-    <a class="sched" href="contact/">Schedule</a>
+    <a class="call" href="tel:+17029303907">Call Now</a>
+    <a class="sched" href="#quote">Schedule</a>
+  </div>
+  
+  <div class="appt-modal" data-appt-modal hidden>
+    <div class="appt-dialog" role="dialog" aria-modal="true" aria-labelledby="appt-title">
+      <button class="appt-close" type="button" data-appt-close aria-label="Close appointment request">×</button>
+      <p class="kicker">Request service</p>
+      <h2 id="appt-title">Request an appointment</h2>
+      
+      <form class="quote" data-quote-form novalidate>
+        <div class="form-grid">
+          <label>First name<input name="firstName" autocomplete="given-name" required></label>
+          <label>Last name<input name="lastName" autocomplete="family-name" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+          <label>City
+            <select name="city">
+              <option value="">Choose a city</option>
+              <option>Las Vegas</option>
+              <option>North Las Vegas</option>
+              <option>Henderson</option>
+              <option>Summerlin</option>
+              <option>Green Valley</option>
+              <option>Paradise</option>
+              <option>Spring Valley</option>
+              <option>Centennial Hills</option>
+            </select>
+          </label>
+          <label>Service needed
+            <select name="service" required>
+              <option value="">Choose a service</option>
+              <option value="ac">AC repair or service</option><option value="heat">Heating repair or service</option><option value="iaq">Indoor air quality</option><option value="comm">Commercial HVAC</option><option value="emerg">24/7 emergency</option>
+            </select>
+          </label>
+          <label class="full">How can we help?<textarea name="message"></textarea></label>
+        </div>
+        <p class="form-note" data-form-error hidden role="alert">Please fill in the required fields and enter a valid email.</p>
+        <p class="form-note">Mockup only. Nothing is submitted or stored.</p>
+        <button class="btn btn-primary" type="submit">Send request</button>
+      </form>
+      <div class="success" data-success>
+        <h3>Request recorded on this page only</h3>
+        <p>Thank you. This is a website mockup, so your request was not sent to Buenos Aires or any other service.</p>
+        <button class="btn btn-secondary" type="button" data-again>Send another mock request</button>
+      </div>
+
+    </div>
   </div>
   
   <div class="chat-demo" data-chat-demo data-chat-avatar="assets/chat-avatar.png">
-    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">
+    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel" aria-label="Hi, I'm with Buenos Aires Cooling & Heating">
       <img src="assets/chat-avatar.png" alt="">
       <span class="chat-launch-copy">
         <strong>Hi, I'm with Buenos Aires Cooling & Heating</strong>
@@ -471,8 +602,10 @@
   <script src="js/site.js"></script>
   <script src="js/chat-demo.js" defer></script>
   <script src="js/weather.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
   <script src="js/hero-ui.js" defer></script>
   <script src="js/service-map.js" defer></script>
+  <script src="js/showcase.js" defer></script>
   <script src="js/tips.js" defer></script>
 </body>
 </html>
