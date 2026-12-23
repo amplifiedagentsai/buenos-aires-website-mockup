@@ -22,6 +22,27 @@
     });
   }
 
+  var range = document.querySelector("[data-cool-range]");
+  var readout = document.querySelector("[data-cool-readout]");
+  var hero = document.querySelector(".hero");
+  function setCool(value) {
+    var cool = Math.max(0, Math.min(1, value));
+    if (range) range.value = String(Math.round(cool * 100));
+    if (readout) readout.textContent = Math.round(112 - cool * 42) + "°F";
+    if (hero) hero.style.setProperty("--cool", String(cool));
+  }
+  if (range) {
+    setCool(Number(range.value) / 100);
+    range.addEventListener("input", function () {
+      setCool(Number(range.value) / 100);
+    });
+  }
+  document.querySelectorAll("[data-cool-set]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setCool(Number(btn.getAttribute("data-cool-set")) / 100);
+    });
+  });
+
   var mascot = document.querySelector("[data-hero-mascot]");
   if (!mascot) return;
   mascot.addEventListener("click", function () {

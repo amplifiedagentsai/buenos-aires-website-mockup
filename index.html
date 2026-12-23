@@ -62,39 +62,56 @@
   <main id="main">
 
     <section class="hero">
-      <div class="wrap hero-top">
+      <div class="wrap hero-clean">
         <div class="hero-copy">
           <p class="kicker">Las Vegas HVAC · Since 2003 · Bilingual team</p>
-          <h1>AC repair and heating for Las Vegas homes and businesses</h1>
-          <p class="lead">Bilingual Las Vegas HVAC since 2003. Pick a problem, cool the visual, or call (702) 930-3907.</p>
+          <h1>Las Vegas AC & Heating — Fast, Bilingual, 24/7</h1>
+          <p class="lead">Serving Las Vegas since 2003. Pick a problem below, or call when you are ready.</p>
           <div class="actions">
             <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
-            <a class="btn btn-light" href="#quote">Schedule service</a>
           </div>
+          
+      <div class="hero-problems" data-problem-picker>
+        <div class="hero-problems-head">
+          <h2>What’s wrong with your AC?</h2>
         </div>
-        <div class="hero-mascot-card">
+        <div class="problem-tiles"><button class="problem-tile" type="button" data-problem="warm" aria-pressed="false">AC blowing warm</button><button class="problem-tile" type="button" data-problem="replace" aria-pressed="false">New unit or change-out</button><button class="problem-tile" type="button" data-problem="noise" aria-pressed="false">Weird noise or leak</button><button class="problem-tile" type="button" data-problem="urgent" aria-pressed="false">24/7 emergency</button></div>
+        <div class="problem-answer" data-problem-panel="warm" hidden>
+              <p><strong>AC blowing warm.</strong> Set the thermostat to Cool, a few degrees below the room, and check that the filter is not packed with desert dust. Keep the outdoor unit clear.</p>
+              <p>If the air is still warm, call. Do not keep running a system that is not cooling.</p>
+              <div class="problem-actions">
+                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
+                <a class="problem-more" href="ac-repair-las-vegas/">AC repair</a>
+              </div>
+            </div><div class="problem-answer" data-problem-panel="replace" hidden>
+              <p><strong>New unit or change-out.</strong> Note uneven cooling, frequent repairs, and the system age if you know it. A technician should confirm whether a repair or a replacement fits.</p>
+              <p>Schedule a visit to review options. Installations include warranty coverage. Contact the company for details.</p>
+              <div class="problem-actions">
+                <a class="btn btn-primary" href="#quote">Schedule service</a>
+                <a class="problem-more" href="ac-repair-las-vegas/">AC replacement</a>
+              </div>
+            </div><div class="problem-answer" data-problem-panel="noise" hidden>
+              <p><strong>Weird noise or leak.</strong> If you see water near the indoor unit, turn the system off if you can do so safely. Do not open the equipment cabinet.</p>
+              <p>Call for service. If you smell burning or see sparking, leave and contact emergency services.</p>
+              <div class="problem-actions">
+                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
+                <a class="problem-more" href="ac-repair-las-vegas/">AC repair</a>
+              </div>
+            </div><div class="problem-answer" data-problem-panel="urgent" hidden>
+              <p><strong>24/7 emergency.</strong> If you smell gas, leave and contact the gas utility or emergency services. For urgent AC or heating trouble, call any time.</p>
+              <p>Buenos Aires offers 24/7 emergency service at (702) 930-3907.</p>
+              <div class="problem-actions">
+                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
+                <a class="problem-more" href="emergency-ac-repair/">Emergency service</a>
+              </div>
+            </div>
+      </div>
+        </div>
+        <div class="hero-center">
           <button class="hero-mascot" type="button" data-hero-mascot aria-label="Buenos Aires mascot">
             <img src="assets/mascot-hq.png" alt="Buenos Aires mascot">
           </button>
-          <div class="hero-greet">
-            <p class="hero-greet-line">Let’s Make Something Buenos!</p>
-            <p class="hero-greet-note">How can we help today?</p>
-            <div class="hero-quick">
-              <a href="tel:+17029303907">Call (702) 930-3907</a>
-              <button type="button" data-chat-open>Chat in 40 Languages</button>
-              <a href="#tips">DIY Quick Check</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="wrap hero-board">
-        <div class="hero-visual">
-          <div class="hero-stage" data-hero-stage>
-            <img class="hero-fallback" src="assets/site-branded-van.jpg" alt="Buenos Aires branded service van in Las Vegas">
-            <canvas data-hero-canvas aria-hidden="true"></canvas>
-            <div class="hero-badge">24/7 emergency AC repair</div>
-            <p class="hero-hint">Move the pointer to turn the unit</p>
-          </div>
+          <p class="hero-greet-line">Let’s Make Something Buenos!</p>
           <div class="hero-cool">
             <div class="hero-cool-top">
               <span>Vegas heat to indoor comfort</span>
@@ -105,73 +122,8 @@
               <input id="cool-range" data-cool-range type="range" min="0" max="100" value="72" aria-label="Vegas heat to indoor comfort">
               <button type="button" data-cool-set="100">70°F indoor comfort</button>
             </div>
-            <p class="fine">Visual demo only. The slider does not measure your home.</p>
           </div>
         </div>
-        <div class="hero-chat" data-hero-chat>
-          <p class="kicker">Vendasta example</p>
-          <h2>Try the chat in 40 languages</h2>
-          <div class="hero-chat-langs" role="group" aria-label="Language">
-            <button type="button" data-hero-lang="en" aria-pressed="false">EN</button>
-            <button type="button" data-hero-lang="es" aria-pressed="false">ES</button>
-            <button type="button" data-hero-lang="fr" aria-pressed="false">FR</button>
-            <button type="button" data-hero-lang="ja" aria-pressed="false">日本語</button>
-            <button type="button" data-hero-lang="zh-Hans" aria-pressed="false">中文</button>
-            <button type="button" data-hero-lang="ko" aria-pressed="false">한국어</button>
-          </div>
-          <p class="hero-chat-line" data-hero-chat-line></p>
-          <p class="hero-chat-phone">The AI phone receptionist can answer in those languages too.</p>
-          <p class="fine">Example only. Not connected to Vendasta. Nothing is sent.</p>
-          <button class="btn btn-primary" type="button" data-chat-open>Open the full chat</button>
-        </div>
-      </div>
-      <div class="wrap">
-        
-      <div class="hero-problems" data-problem-picker>
-        <div class="hero-problems-head">
-          <p class="kicker">Instant help</p>
-          <h2>What’s wrong with your AC?</h2>
-          <p>Choose a problem for one clear next step.</p>
-        </div>
-        <div class="problem-tiles"><button class="problem-tile" type="button" data-problem="warm" aria-pressed="false">AC blowing warm</button><button class="problem-tile" type="button" data-problem="replace" aria-pressed="false">New unit or change-out</button><button class="problem-tile" type="button" data-problem="noise" aria-pressed="false">Weird noise or leak</button><button class="problem-tile" type="button" data-problem="urgent" aria-pressed="false">24/7 emergency</button></div>
-        <div class="problem-answer" data-problem-panel="warm" hidden>
-              <p><strong>AC blowing warm.</strong> Set the thermostat to Cool, a few degrees below the room, and check that the filter is not packed with desert dust. Keep the outdoor unit clear.</p>
-              <p>If the air is still warm, call. Do not keep running a system that is not cooling.</p>
-              <div class="problem-actions">
-                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
-                <button class="btn btn-secondary" type="button" data-chat-open>Chat</button>
-                <a class="btn btn-secondary" href="#quote">Schedule service</a>
-                <a class="problem-more" href="ac-repair-las-vegas/">AC repair</a>
-              </div>
-            </div><div class="problem-answer" data-problem-panel="replace" hidden>
-              <p><strong>New unit or change-out.</strong> Note uneven cooling, frequent repairs, and the system age if you know it. A technician should confirm whether a repair or a replacement fits.</p>
-              <p>Schedule a visit to review options. Installations include warranty coverage. Contact the company for details.</p>
-              <div class="problem-actions">
-                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
-                <button class="btn btn-secondary" type="button" data-chat-open>Chat</button>
-                <a class="btn btn-secondary" href="#quote">Schedule service</a>
-                <a class="problem-more" href="ac-repair-las-vegas/">AC replacement</a>
-              </div>
-            </div><div class="problem-answer" data-problem-panel="noise" hidden>
-              <p><strong>Weird noise or leak.</strong> If you see water near the indoor unit, turn the system off if you can do so safely. Do not open the equipment cabinet.</p>
-              <p>Call for service. If you smell burning or see sparking, leave and contact emergency services.</p>
-              <div class="problem-actions">
-                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
-                <button class="btn btn-secondary" type="button" data-chat-open>Chat</button>
-                <a class="btn btn-secondary" href="#quote">Schedule service</a>
-                <a class="problem-more" href="ac-repair-las-vegas/">AC repair</a>
-              </div>
-            </div><div class="problem-answer" data-problem-panel="urgent" hidden>
-              <p><strong>24/7 emergency.</strong> If you smell gas, leave and contact the gas utility or emergency services. For urgent AC or heating trouble, call any time.</p>
-              <p>Buenos Aires offers 24/7 emergency service at (702) 930-3907.</p>
-              <div class="problem-actions">
-                <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
-                <button class="btn btn-secondary" type="button" data-chat-open>Chat</button>
-                <a class="btn btn-secondary" href="#quote">Schedule service</a>
-                <a class="problem-more" href="emergency-ac-repair/">Emergency service</a>
-              </div>
-            </div>
-      </div>
       </div>
     </section>
     <div class="badge-bar badge-bar-follow" aria-label="Trust badges and reviews">
@@ -195,6 +147,28 @@
           </div>
         </div>
       </div>
+    <section class="section chat-intro" id="chat-example" data-hero-chat>
+      <div class="wrap chat-intro-grid">
+        <div>
+          <p class="kicker">Vendasta example</p>
+          <h2>Example chat in 40 languages, with a phone receptionist sample</h2>
+          <p class="lead">Vendasta documents that its AI Chat Receptionist can respond in over 40 languages. This mockup shows 40 of those languages in an example chat widget. Choose a language to read a sample conversation, and see the same language in an example greeting for an AI receptionist that answers the phone.</p>
+          <div class="hero-chat-langs" role="group" aria-label="Language">
+            <button type="button" data-hero-lang="en" aria-pressed="false">EN</button>
+            <button type="button" data-hero-lang="es" aria-pressed="false">ES</button>
+            <button type="button" data-hero-lang="fr" aria-pressed="false">FR</button>
+            <button type="button" data-hero-lang="ja" aria-pressed="false">日本語</button>
+            <button type="button" data-hero-lang="zh-Hans" aria-pressed="false">中文</button>
+            <button type="button" data-hero-lang="ko" aria-pressed="false">한국어</button>
+          </div>
+          <p class="hero-chat-line" data-hero-chat-line></p>
+          <p class="hero-chat-phone">The AI phone receptionist can answer in those languages too.</p>
+          <p class="fine">Example only. Not connected to Vendasta. Nothing is sent.</p>
+          <div class="actions"><button class="btn btn-primary" type="button" data-chat-open>Open the chat example</button></div>
+        </div>
+        <div class="lang-cloud" data-lang-cloud aria-hidden="true"></div>
+      </div>
+    </section>
     <div class="wrap stats"><div class="stat"><b>Since 2003</b><span>Serving the community</span></div><div class="stat"><b>600+</b><span>Reviews online</span></div><div class="stat"><b>4.8 stars</b><span>Google rating</span></div><div class="stat"><b>24/7</b><span>Emergency service</span></div></div>
     <div class="wrap book-bar">
       <a class="btn btn-primary" href="tel:+17029303907">Call (702) 930-3907</a>
@@ -211,18 +185,6 @@
           <p class="fine">Google’s 542 reviews and 4.8 stars are Birdeye’s Google count. Facebook shows 82% recommend from 7 reviews. BBB is A+ accredited.</p>
         </div>
         <div class="review-breakdown"><div class="review-platform"><b>542 reviews</b><span>Google</span><em>4.8 stars</em></div><a class="review-platform" href="https://www.yelp.com/biz/buenos-aires-air-conditioning-and-heating-las-vegas-2"><b>67 reviews</b><span>Yelp</span><em>4.3 stars</em></a><a class="review-platform" href="https://www.homeadvisor.com/rated.BuenosAiresAir.90588095.html"><b>6 reviews</b><span>HomeAdvisor</span><em>4.9 stars</em></a><a class="review-platform" href="https://www.bbb.org/us/nv/las-vegas/profile/air-conditioning-contractor/buenos-aires-air-conditioning-heating-inc-1086-66092"><b>2 customer reviews</b><span>BBB</span><em>A+ accredited</em></a><a class="review-platform" href="https://www.facebook.com/BuenosAiresAC/reviews"><b>7 reviews</b><span>Facebook</span><em>82% recommend</em></a></div>
-      </div>
-    </section>
-    <section class="section chat-intro" id="chat-example">
-      <div class="wrap chat-intro-grid">
-        <div>
-          <p class="kicker">Vendasta example</p>
-          <h2>Example chat in 40 languages, with a phone receptionist sample</h2>
-          <p class="lead">Vendasta documents that its AI Chat Receptionist can respond in over 40 languages. This mockup shows 40 of those languages in an example chat widget. Choose a language to read a sample conversation, and see the same language in an example greeting for an AI receptionist that answers the phone.</p>
-          <p class="fine">Example only. Not connected to Vendasta. Nothing is sent.</p>
-          <div class="actions"><button class="btn btn-primary" type="button" data-chat-open>Open the chat example</button></div>
-        </div>
-        <div class="lang-cloud" data-lang-cloud aria-hidden="true"></div>
       </div>
     </section>
     <section class="section" id="services">
@@ -501,37 +463,41 @@
     <a class="sched" href="contact/">Schedule</a>
   </div>
   
-  <div class="chat-demo" data-chat-demo>
-    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">Chat example</button>
+  <div class="chat-demo" data-chat-demo data-chat-avatar="assets/chat-avatar.png">
+    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel" aria-label="Open chat">
+      <img src="assets/chat-avatar.png" alt="">
+      <span class="chat-launch-dot" aria-hidden="true"></span>
+      <em>Speaks 40 languages</em>
+    </button>
     <section class="chat-panel" id="chat-panel" data-chat-panel hidden>
       <header class="chat-head">
+        <img class="chat-avatar" src="assets/chat-avatar.png" alt="">
         <div>
-          <strong>Vendasta chat example</strong>
-          <p>Example only. Not connected to Vendasta. Nothing is sent.</p>
+          <strong>Hi, I'm Buenos Aires AI Receptionist 👋</strong>
+          <p><span class="chat-online" aria-hidden="true"></span>We respond immediately</p>
         </div>
-        <button class="chat-close" type="button" data-chat-close aria-label="Close chat example">×</button>
+        <button class="chat-close" type="button" data-chat-close aria-label="Close chat">×</button>
       </header>
-      <label class="chat-lang">Language
-        <select data-chat-lang></select>
-      </label>
-      <div class="chat-log" data-chat-log aria-live="polite"></div>
-      <div class="chat-phone">
-        <strong>Phone receptionist example</strong>
-        <p data-chat-phone></p>
+      <div class="chat-langbar">
+        <div class="chat-lang-chips" role="group" aria-label="Language"><button type="button" data-chat-lang-btn="en" aria-pressed="false">EN</button><button type="button" data-chat-lang-btn="es" aria-pressed="false">ES</button><button type="button" data-chat-lang-btn="fr" aria-pressed="false">FR</button><button type="button" data-chat-lang-btn="ja" aria-pressed="false">日本語</button><button type="button" data-chat-lang-btn="zh-Hans" aria-pressed="false">中文</button><button type="button" data-chat-lang-btn="ko" aria-pressed="false">한국어</button></div>
+        <label class="chat-lang">Language
+          <select data-chat-lang></select>
+        </label>
+        <p class="chat-phone" data-chat-phone>The AI phone receptionist speaks 40 languages too.</p>
       </div>
+      <div class="chat-log" data-chat-log aria-live="polite"></div>
+      <div class="chat-quick" data-chat-quick-row><button type="button" data-chat-quick="AC is not cooling">AC is not cooling</button><button type="button" data-chat-quick="Schedule a visit">Schedule a visit</button><button type="button" data-chat-quick="Emergency service">Emergency service</button></div>
       <form class="chat-form" data-chat-form>
-        <input data-chat-input type="text" maxlength="140" placeholder="Type a sample message" autocomplete="off">
-        <button class="btn btn-primary" type="submit">Send</button>
+        <input data-chat-input type="text" maxlength="140" placeholder="Type here..." autocomplete="off">
+        <button type="submit">Send</button>
       </form>
-      <p class="fine">This example stays on this page. Nothing is sent.</p>
+      <p class="chat-powered">Example chat. Nothing is sent.</p>
     </section>
   </div>
 
   <script src="js/site.js"></script>
   <script src="js/chat-demo.js" defer></script>
   <script src="js/weather.js" defer></script>
-  <script src="js/three.min.js" defer></script>
-  <script src="js/hero3d.js" defer></script>
   <script src="js/hero-ui.js" defer></script>
   <script src="js/service-map.js" defer></script>
   <script src="js/tips.js" defer></script>

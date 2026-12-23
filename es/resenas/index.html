@@ -141,29 +141,35 @@
     <a class="sched" href="../../es/contacto/">Programar</a>
   </div>
   
-  <div class="chat-demo" data-chat-demo>
-    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">Ejemplo de chat</button>
+  <div class="chat-demo" data-chat-demo data-chat-avatar="../../assets/chat-avatar.png">
+    <button class="chat-launch" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel" aria-label="Abrir chat">
+      <img src="../../assets/chat-avatar.png" alt="">
+      <span class="chat-launch-dot" aria-hidden="true"></span>
+      <em>Habla 40 idiomas</em>
+    </button>
     <section class="chat-panel" id="chat-panel" data-chat-panel hidden>
       <header class="chat-head">
+        <img class="chat-avatar" src="../../assets/chat-avatar.png" alt="">
         <div>
-          <strong>Ejemplo de chat de Vendasta</strong>
-          <p>Solo un ejemplo. No está conectado a Vendasta. No se envía nada.</p>
+          <strong>¡Hola! Soy la recepcionista de IA de Buenos Aires 👋</strong>
+          <p><span class="chat-online" aria-hidden="true"></span>Respondemos de inmediato</p>
         </div>
-        <button class="chat-close" type="button" data-chat-close aria-label="Cerrar el ejemplo de chat">×</button>
+        <button class="chat-close" type="button" data-chat-close aria-label="Cerrar chat">×</button>
       </header>
-      <label class="chat-lang">Idioma
-        <select data-chat-lang></select>
-      </label>
-      <div class="chat-log" data-chat-log aria-live="polite"></div>
-      <div class="chat-phone">
-        <strong>Ejemplo de recepcionista telefónica</strong>
-        <p data-chat-phone></p>
+      <div class="chat-langbar">
+        <div class="chat-lang-chips" role="group" aria-label="Idioma"><button type="button" data-chat-lang-btn="en" aria-pressed="false">EN</button><button type="button" data-chat-lang-btn="es" aria-pressed="false">ES</button><button type="button" data-chat-lang-btn="fr" aria-pressed="false">FR</button><button type="button" data-chat-lang-btn="ja" aria-pressed="false">日本語</button><button type="button" data-chat-lang-btn="zh-Hans" aria-pressed="false">中文</button><button type="button" data-chat-lang-btn="ko" aria-pressed="false">한국어</button></div>
+        <label class="chat-lang">Idioma
+          <select data-chat-lang></select>
+        </label>
+        <p class="chat-phone" data-chat-phone>La recepcionista telefónica con IA también habla 40 idiomas.</p>
       </div>
+      <div class="chat-log" data-chat-log aria-live="polite"></div>
+      <div class="chat-quick" data-chat-quick-row><button type="button" data-chat-quick="El aire no enfría">El aire no enfría</button><button type="button" data-chat-quick="Programar una visita">Programar una visita</button><button type="button" data-chat-quick="Servicio de emergencia">Servicio de emergencia</button></div>
       <form class="chat-form" data-chat-form>
-        <input data-chat-input type="text" maxlength="140" placeholder="Escriba un mensaje de muestra" autocomplete="off">
-        <button class="btn btn-primary" type="submit">Enviar</button>
+        <input data-chat-input type="text" maxlength="140" placeholder="Escriba aquí..." autocomplete="off">
+        <button type="submit">Enviar</button>
       </form>
-      <p class="fine">Este ejemplo se queda en esta página. No se envía nada.</p>
+      <p class="chat-powered">Chat de ejemplo. No se envía nada.</p>
     </section>
   </div>
 

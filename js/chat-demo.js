@@ -54,6 +54,8 @@
   var launch = root.querySelector(".chat-launch");
   var cloud = document.querySelector("[data-lang-cloud]");
   var pageLang = document.documentElement.lang === "es" ? "es" : "en";
+  var avatar = root.getAttribute("data-chat-avatar") || "";
+  var botName = pageLang === "es" ? "Recepcionista" : "Receptionist";
 
   LANGS.forEach(function (lang) {
     var option = document.createElement("option");
@@ -73,33 +75,70 @@
   }
 
   function bubble(text, who, lang) {
+    var row = document.createElement("div");
+    row.className = "chat-row " + who;
+    if (who === "bot") {
+      var img = document.createElement("img");
+      img.src = avatar;
+      img.alt = "";
+      row.appendChild(img);
+    }
+    var stack = document.createElement("div");
+    if (who === "bot") {
+      var name = document.createElement("span");
+      name.className = "chat-who";
+      name.textContent = botName;
+      stack.appendChild(name);
+    }
     var item = document.createElement("p");
     item.className = "chat-bubble " + who;
     item.lang = lang.id;
     item.dir = lang.dir;
     item.textContent = text;
-    log.appendChild(item);
+    stack.appendChild(item);
+    row.appendChild(stack);
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function paintLangButtons() {
+    var id = current().id;
+    root.querySelectorAll("[data-chat-lang-btn]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-chat-lang-btn") === id ? "true" : "false");
+    });
   }
 
   function render() {
     var lang = current();
     log.innerHTML = "";
     log.dir = lang.dir;
+    var stamp = document.createElement("p");
+    stamp.className = "chat-date";
+    stamp.textContent = new Date().toLocaleDateString(pageLang === "es" ? "es-US" : "en-US", { month: "short", day: "numeric", year: "numeric" });
+    log.appendChild(stamp);
+    bubble(lang.phone, "bot", lang);
     bubble(lang.visitor, "visitor", lang);
     bubble(lang.bot, "bot", lang);
-    bubble(lang.ask, "visitor", lang);
-    bubble(lang.reply, "bot", lang);
-    phone.textContent = lang.phone;
-    phone.lang = lang.id;
-    phone.dir = lang.dir;
+    if (phone && !phone.getAttribute("data-locked")) {
+      phone.lang = lang.id;
+      phone.dir = lang.dir;
+    }
+    paintLangButtons();
   }
 
   function setOpen(open) {
     panel.hidden = !open;
+    root.classList.toggle("is-open", open);
     document.querySelectorAll("[data-chat-open]").forEach(function (btn) {
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    if (open) select.focus();
+    if (open && input) input.focus();
+  }
+
+  function choose(id) {
+    select.value = id;
+    render();
+    paintPreview();
   }
 
   document.querySelectorAll("[data-chat-open]").forEach(function (btn) {
@@ -109,40 +148,54 @@
     setOpen(false);
     if (launch) launch.focus();
   });
-  select.addEventListener("change", render);
+  select.addEventListener("change", function () {
+    render();
+    paintPreview();
+  });
+  root.querySelectorAll("[data-chat-lang-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      choose(btn.getAttribute("data-chat-lang-btn"));
+    });
+  });
+  root.querySelectorAll("[data-chat-quick]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var lang = current();
+      bubble(btn.getAttribute("data-chat-quick"), "visitor", lang);
+      bubble(lang.bot, "bot", lang);
+    });
+  });
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var lang = current();
     var text = String(input.value || "").trim();
-    if (text) bubble(text, "visitor", lang);
+    if (!text) return;
+    bubble(text, "visitor", lang);
     bubble(lang.reply, "bot", lang);
     input.value = "";
   });
 
   var preview = document.querySelector("[data-hero-chat]");
-  if (preview) {
+  function paintPreview() {
+    if (!preview) return;
+    var lang = current();
     var line = preview.querySelector("[data-hero-chat-line]");
-    function paintPreview() {
-      var lang = current();
-      if (line) {
-        line.textContent = lang.bot;
-        line.lang = lang.id;
-        line.dir = lang.dir;
-      }
-      preview.querySelectorAll("[data-hero-lang]").forEach(function (btn) {
-        btn.setAttribute("aria-pressed", btn.getAttribute("data-hero-lang") === lang.id ? "true" : "false");
-      });
+    if (line) {
+      line.textContent = lang.bot;
+      line.lang = lang.id;
+      line.dir = lang.dir;
     }
     preview.querySelectorAll("[data-hero-lang]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-hero-lang") === lang.id ? "true" : "false");
+    });
+  }
+  if (preview) {
+    preview.querySelectorAll("[data-hero-lang]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        select.value = btn.getAttribute("data-hero-lang");
-        render();
-        paintPreview();
+        choose(btn.getAttribute("data-hero-lang"));
       });
     });
-    select.addEventListener("change", paintPreview);
-    paintPreview();
   }
 
   render();
+  paintPreview();
 })();
